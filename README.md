@@ -17,3 +17,5 @@ A collection of small interactive projects by Reda Ould Oulhadj.
 [A year in motion](https://redafrix.github.io/robotics-sketchbook/2026/) tells the story of 2026 in seven interactive illustrations. Lift the block, reveal collision shapes or compare robot trials from two different viewpoints.
 
 [Studio Hours](https://redafrix.github.io/robotics-sketchbook/studio-hours/) is a single-file study space. Run a timer, keep today's tasks together, and save ideas for later. The night lab includes optional synthesized ambience and a link to a robotics course playlist.
+
+[GitHub or GitLab for a first code review?](https://redafrix.github.io/robotics-sketchbook/review-room/) compares two free workshop setups. Check what it takes to block a merge, open the sources behind each row, or download the evidence as a CSV. [A second comparison](https://redafrix.github.io/robotics-sketchbook/review-room/pickups.html) tests the same method for a four-person book exchange.

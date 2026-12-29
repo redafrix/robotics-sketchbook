@@ -53,6 +53,12 @@ const projects = [
     url: "./studio-hours/",
     image: "./gallery/studio-hours.jpg",
     text: "Set a timer for one task, put side thoughts aside and listen to rain in the night lab. Save a copy to use offline."
+  },
+  {
+    title: "GitHub or GitLab for a first code review?",
+    url: "./review-room/",
+    image: "./gallery/review-room.jpg",
+    text: "Trace a workshop decision to its sources. Then see how the same method works for four volunteers sharing a book pickup board."
   }
 ];
 

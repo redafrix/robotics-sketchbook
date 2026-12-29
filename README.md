@@ -15,3 +15,5 @@ A collection of small interactive projects by Reda Ould Oulhadj.
 [What a force peak hides](https://redafrix.github.io/robotics-sketchbook/signal-lab/) uses [UCI's Robot Execution Failures](https://doi.org/10.24432/C5M89N) to compare 463 robot recordings, explore six sensor channels and identify identical sequences. The page credits its authors and links to the CC BY 4.0 license.
 
 [A year in motion](https://redafrix.github.io/robotics-sketchbook/2026/) tells the story of 2026 in seven interactive illustrations. Lift the block, reveal collision shapes or compare robot trials from two different viewpoints.
+
+[Studio Hours](https://redafrix.github.io/robotics-sketchbook/studio-hours/) is a single-file study space. Run a timer, keep today's tasks together, and save ideas for later. The night lab includes optional synthesized ambience and a link to a robotics course playlist.

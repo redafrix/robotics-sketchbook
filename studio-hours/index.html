@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Studio Hours</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg:#0b1c22;--panel:#112930;--field:#0d2229;--line:#31505a;--text:#e5efee;--muted:#a9c1c3;--copper:#e0a57b;--copper-dark:#392b27;--focus:#ffd3aa}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 70% 0%,#15343b 0,transparent 55%),var(--bg);min-height:100vh}main{max-width:1120px;margin:auto;padding:28px 24px 36px}header{display:grid;grid-template-columns:1fr minmax(240px,440px);gap:24px;align-items:center;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:20px}h1{font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.055em;font-weight:650;margin:2px 0 4px}h2{font-size:1.04rem;letter-spacing:.005em;margin:0 0 13px;font-weight:650}p{margin:0 0 12px}.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--copper);font-weight:650;margin:0}.muted{color:var(--muted);font-size:.85rem}.header-note{margin-top:14px;max-width:38ch}.art{width:100%;height:auto;display:block;border:1px solid #416069;border-radius:12px;background:#10252c}.layout{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;align-items:start}.column{display:grid;gap:16px;min-width:0}section{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:20px;min-width:0;box-shadow:0 5px 16px #020e1220}.timer{text-align:center;padding:24px 18px 20px;background:linear-gradient(150deg,#17343b,#10252c)}#currentTask{overflow-wrap:anywhere;margin:5px 0 17px;font-size:1.1rem}#phase{display:inline-block;color:var(--copper);border:1px solid #8e6d58;background:#302a28;border-radius:6px;padding:3px 12px;font-size:.81rem;font-weight:600;letter-spacing:.04em}#clock{font-size:clamp(3.8rem,10vw,6.6rem);font-variant-numeric:tabular-nums;font-weight:570;letter-spacing:-.065em;line-height:1.12;margin:12px 0 19px;color:#f3f5ef;font-feature-settings:"tnum"}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.center{justify-content:center}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #557078;border-radius:7px;background:#19343c;padding:8px 13px;min-height:40px;font-weight:550}button:hover:not(:disabled){background:#24444d}button.primary{color:#211a17;background:var(--copper);border-color:var(--copper)}button.primary:hover:not(:disabled){background:#efba95}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}input:not([type=checkbox]):not([type=range]),textarea,select{background:var(--field);border:1px solid #4b6870;border-radius:7px;padding:9px 10px;min-width:0}input::placeholder,textarea::placeholder{color:#92abb0;opacity:1}input[type=number]{width:100%}input[type=text],input[type=url]{flex:1;min-width:0;width:100%}textarea{width:100%;min-height:166px;resize:vertical}input[type=checkbox],input[type=range]{accent-color:var(--copper)}input[type=checkbox]{width:18px;height:18px;flex-shrink:0}input[role=switch]{appearance:none;width:38px;height:22px;border:1px solid #799198;background:#203d45;border-radius:20px;position:relative;margin:0;cursor:pointer}input[role=switch]::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#c0d0d0;transition:transform .15s ease}input[role=switch]:checked{background:#a86f4c;border-color:#e0a57b}input[role=switch]:checked::after{transform:translateX(16px);background:#fff0df}.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settings label,.field{display:grid;gap:5px;font-size:.86rem;color:var(--muted)}.check{display:flex;gap:10px;align-items:center;margin:15px 0 10px;font-size:.92rem;font-weight:550}.status{min-height:1.4em;margin:12px 0 0}.progress{height:4px;background:#2c4951;border-radius:6px;margin:17px auto 0;max-width:280px;overflow:hidden}.progress span{display:block;height:100%;background:var(--copper);width:0}.session-summary{display:flex;align-items:center;gap:18px}.count{font-size:2.5rem;font-weight:600;color:var(--copper);font-variant-numeric:tabular-nums;line-height:1}.session-summary h2{margin-bottom:3px}.session-summary p{margin:0}#tasks{padding:0;margin:10px 0 0;list-style:none}#tasks li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.tasktext{flex:1;min-width:0;overflow-wrap:anywhere}.done .tasktext{text-decoration:line-through;color:var(--muted)}.taskbutton{font-size:.78rem;padding:5px 8px;min-height:35px}.taskbutton[aria-pressed=true]{color:var(--copper);border-color:#b58262;background:var(--copper-dark)}.sound-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.sound-head h2{margin:0}.sound-head .check{margin:0}.sound-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px;align-items:center}.sound-fields select{width:100%}.volume-line{display:flex;gap:6px;align-items:center}.volume-line input{min-width:0;flex:1}.volume-line output{font-variant-numeric:tabular-nums;min-width:3ch;color:var(--text);text-align:right}.separator{border:0;border-top:1px solid var(--line);margin:17px 0}.playlist{display:flex;gap:8px;align-items:center;margin-top:8px}.playlist button{white-space:nowrap}footer{margin-top:20px;text-align:center;color:var(--muted);font-size:.78rem}[hidden]{display:none!important}.rain{animation:drizzle 5s linear infinite;opacity:.45}@keyframes drizzle{0%{transform:translate(0,-8px)}100%{transform:translate(-5px,12px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:720px){main{padding:16px 13px 24px}header{grid-template-columns:1fr;gap:13px;margin-bottom:15px;padding-bottom:15px}.art{max-height:160px;object-fit:cover}.header-note{margin-top:8px;margin-bottom:0}.layout{grid-template-columns:1fr;gap:12px}.column{gap:12px}section{padding:16px}.timer{padding:21px 12px}.timer button{padding-inline:11px}}@media(max-width:360px){.sound-fields{grid-template-columns:1fr}.playlist{flex-wrap:wrap}.playlist input{flex-basis:100%}.settings{gap:8px}}
+
+.column{align-content:start} .fold{padding:0;align-self:start}summary{cursor:pointer;line-height:24px;padding:15px 20px;font-size:16px;font-weight:650}summary::marker{color:#eaa875}summary:focus-visible{outline:2px solid #eaa875;outline-offset:3px}details[open]{padding:0 20px 20px}details[open] summary{margin:0 -20px 12px;border-bottom:1px solid var(--line)}
+.save-copy{color:#ebb087;margin-left:10px;text-underline-offset:4px} #currentTask, #tasks, #tasks li{overflow-wrap:anywhere;min-width:0}textarea{min-height:96px}textarea#notes{max-height:70vh} .timer #clock{font-variant-numeric:tabular-nums;letter-spacing:-.043em}
+@media(min-width:881px){section:has(#tasks){max-height:445px;overflow:auto}#notes{height:110px}.status{line-height:1.35}.column:has(#tasks) section:has(#notes){min-height:227px}.fold summary{min-height:55px}}
+@media(max-width:480px){.save-copy{display:block;margin:10px 0}.column{min-width:0}.timer #clock{font-size:clamp(54px,18vw,78px)}.timer button{min-width:0}.timer .row{flex-wrap:wrap}.timer .row button{padding-inline:13px}#tasks li{display:flex;flex-wrap:wrap}.playlist{display:flex;flex-wrap:wrap}.playlist input{width:100%}} 
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="eyebrow">Night lab / 01</p><h1>Studio Hours</h1><p class="muted">Robot motion planning &amp; reading force traces</p><p class="muted header-note">A quiet place to work, high above the valley.</p></div>
+<svg class="art" viewBox="0 0 440 174" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small telescope and a robotic arm in a softly lit mountain laboratory window on a rainy night">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102c38"/><stop offset="1" stop-color="#52737a"/></linearGradient><linearGradient id="lamp" x2="0" y2="1"><stop stop-color="#e4a77b" stop-opacity=".35"/><stop offset="1" stop-color="#e4a77b" stop-opacity="0"/></linearGradient><clipPath id="glass"><rect x="26" y="12" width="388" height="125" rx="3"/></clipPath></defs>
+<rect width="440" height="174" fill="#13292e"/><rect x="21" y="7" width="398" height="135" rx="5" fill="#977053" opacity=".8"/><rect x="26" y="12" width="388" height="125" rx="3" fill="url(#sky)"/>
+<g clip-path="url(#glass)"><circle cx="340" cy="35" r="11" fill="#e2d4b8" opacity=".77"/><path d="M26 104 73 70 106 88 155 49 185 70 209 58 248 86 295 48 335 78 365 57 414 92V137H26Z" fill="#476a75"/><path d="M26 117 67 86 114 108 166 75 188 85 231 111 282 77 310 96 367 79 414 107V137H26Z" fill="#284c59"/><path d="M26 128Q93 100 165 118T294 115 414 121V137H26Z" fill="#1d3e48"/><path d="M26 104Q115 93 183 107T325 101 414 108M26 119Q134 110 221 122T414 119" stroke="#94afb0" stroke-opacity=".27" stroke-width="6" fill="none"/><g fill="#d5a77e" opacity=".85"><circle cx="101" cy="122" r="1"/><circle cx="107" cy="121" r=".8"/><circle cx="253" cy="123" r="1"/><circle cx="259" cy="125" r=".7"/></g><g class="rain" stroke="#b6d1d1" stroke-width=".8" stroke-linecap="round"><path d="M42 20l-5 15m30 7-5 18m37-39-5 17m34 26-5 17m30-49-5 18m38-31-5 17m29 20-5 18m41-40-5 15m35 18-5 17m24-53-5 17m30 25-5 16m28-45-5 17m28 18-5 19m32-50-5 17m-327 45-5 18m55-12-5 17m55-20-5 17m55-24-5 17m62-15-5 17m56-20-5 17"/></g></g>
+<path d="M219 12v125M26 77h388" stroke="#9b765b" stroke-width="3"/><path d="M219 12v125M26 77h388" stroke="#1c3438" stroke-width="1"/><rect x="18" y="137" width="404" height="5" rx="1" fill="#c3906b"/><path d="M0 153H440V174H0Z" fill="#0c2026"/><path d="M0 153H440" stroke="#6f594a" stroke-width="2"/>
+<!-- Small telescope, original line artwork -->
+<g transform="translate(73 105)"><path d="M25 14 10 46M25 14l16 32M25 14v32" fill="none" stroke="#8caaa9" stroke-width="2.5" stroke-linecap="round"/><circle cx="25" cy="14" r="4" fill="#bc8867"/><g transform="rotate(-25 25 8)"><rect x="4" y="2" width="49" height="12" rx="3" fill="#779399" stroke="#c5a489"/><rect x="45" y="0" width="10" height="16" rx="2" fill="#203c47" stroke="#c5a489"/><path d="M4 5H-3v6h7" fill="#b58b70"/><path d="M15 3v10" stroke="#223e46" stroke-width="3"/></g></g>
+<!-- Bench-mounted robot and a quiet task lamp -->
+<g transform="translate(290 114)" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="34" width="45" height="5" rx="2" fill="#59747a"/><path d="M20 33 31 16 15 1 36-9" fill="none" stroke="#92a9aa" stroke-width="8"/><path d="M20 33 31 16 15 1 36-9" fill="none" stroke="#37535b" stroke-width="4"/><g fill="#c99672" stroke="#213e47" stroke-width="2"><circle cx="20" cy="33" r="5"/><circle cx="31" cy="16" r="5"/><circle cx="15" cy="1" r="5"/></g><path d="M36-9l7 7m-1-3 7-2m-7 2-1 7" fill="none" stroke="#a8bdbd" stroke-width="2"/></g>
+<path d="M367 153h35m-18 0v-39l-15-12" stroke="#b18b6e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M357 107 365 96 378 107Z" fill="#d6a17c"/><path d="M357 107 337 153h62l-21-46Z" fill="url(#lamp)"/>
+<g transform="translate(175 132)"><rect width="43" height="20" rx="2" fill="#203b43" stroke="#7f999a"/><path d="M4 12h6l4-6 4 9 5-11 5 8h11" fill="none" stroke="#e0a57b" stroke-width="1.3"/><path d="M-4 21h51" stroke="#80999a" stroke-width="2"/></g>
+</svg>
+</header>
+<div class="layout">
+<div class="column">
+<section class="timer" aria-label="Focus timer">
+<p class="eyebrow">Working on</p><h2 id="currentTask">No task selected</h2>
+<div id="phase" aria-live="polite">Focus</div><div id="clock" role="timer" aria-live="off">25:00</div>
+<div class="row center"><button id="start" class="primary">Start</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button><button id="skip" hidden>Skip break</button></div>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div><p id="status" class="muted status" role="status">Ready to focus.</p>
+</section>
+
+<section class="session-summary"><div class="count" id="count">0</div><div><h2>Focus sessions completed today</h2><p class="muted" id="dateLabel"></p></div></section>
+<section class="fold"><details><summary>Session settings</summary><div class="settings">
+<label>Focus (minutes)<input id="focus" type="number" min="1" max="180" step="1" value="25"></label>
+<label>Break (minutes)<input id="short" type="number" min="1" max="180" step="1" value="5"></label></div>
+<label class="check"><input id="longEnabled" type="checkbox" role="switch" checked> Enable longer breaks</label>
+<div class="settings" id="longSettings"><label>Long break (minutes)<input id="long" type="number" min="1" max="180" step="1" value="15"></label><label>After focus sessions<input id="every" type="number" min="1" max="100" step="1" value="4"></label></div>
+<hr class="separator"><label class="check"><input id="autoStart" type="checkbox" role="switch" aria-describedby="autoHelp"> Auto-start next focus</label>
+<p id="autoHelp" class="muted">Only at a live break ending, with this tab visible and focused and a real interaction in the last 10 minutes. A return from sleep or a reload never starts missed focus sessions.</p>
+<p class="muted status">Duration changes apply to the next interval, or immediately if ready.</p>
+</details></section>
+</div>
+<div class="column">
+<section><h2>Today's tasks</h2><form id="addTask" class="row"><input id="taskInput" type="text" placeholder="Add a task…" aria-label="New task" maxlength="300" required><button type="submit">Add</button></form><p id="emptyTasks" class="muted status">No tasks yet.</p><ul id="tasks"></ul></section>
+<section><h2>Parking lot</h2><p class="muted">Leave a distracting thought here and return to it later.</p><textarea id="notes" aria-label="Parking lot notes" placeholder="A thought to revisit later…"></textarea><p class="muted status" id="saveStatus" role="status">Saved locally when available.</p></section>
+<section class="fold" aria-label="Ambient audio and playlist"><details><summary>Lab ambience and playlist</summary><div class="sound-head"><h2>Lab ambience</h2><label class="check"><input id="soundOn" type="checkbox" role="switch"> Sound on</label></div>
+<div class="sound-fields"><label class="field">Sound<select id="soundKind"><option value="rain">Gentle rain</option><option value="static">Soft static</option><option value="fan">Quiet fan</option></select></label><label class="field">Volume<span class="volume-line"><input id="volume" type="range" min="0" max="100" value="25"><output id="volumeLabel" for="volume">25%</output></span></label></div>
+<p class="muted status" id="soundStatus" role="status">Off. All sounds are generated locally.</p>
+<hr class="separator"><h2>Playlist</h2><label for="playlistUrl" class="muted">Study playlist · editable link</label><form class="playlist" id="playlistForm" novalidate><input id="playlistUrl" type="url" placeholder="https://…" autocomplete="off" spellcheck="false" maxlength="2048"><button type="submit">Open playlist ↗</button></form><p class="muted status" id="playlistStatus" role="status">The default opens Northwestern’s videos on grasping and manipulation. Replace the link with your own playlist.</p></details>
+</section>
+</div>
+</div>
+<footer><span>Studio Hours · Saved on this device when supported</span> <a class="save-copy" href="index.html" download="Studio-Hours.html">Download an offline copy ↓</a></footer>
+</main>
+<script>
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+if(location.protocol==='file:'&&document.querySelector('.save-copy'))document.querySelector('.save-copy').remove();
+const KEY = 'studio-hours-v1'; // Keep v1's key and compatible record fields.
+const ACTIVITY_MS=10*60*1000, LIVE_GRACE_MS=5000;
+const limit = (v, max, fallback) => Number.isInteger(Number(v)) && Number(v)>=1 && Number(v)<=max ? Number(v) : fallback;
+const day = (t=Date.now()) => {const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+let storageOK = true, raw = {};
+try {const data=localStorage.getItem(KEY);if(data)raw=JSON.parse(data)||{};}catch{storageOK=false;}
+const r=raw.settings||{};
+const settings={focus:limit(r.focus,180,25),short:limit(r.short,180,5),long:limit(r.long,180,15),every:limit(r.every,100,4),longEnabled:typeof r.longEnabled==='boolean'?r.longEnabled:true,autoStart:r.autoStart===true,soundKind:['rain','static','fan'].includes(r.soundKind)?r.soundKind:'rain',volume:Number.isInteger(r.volume)&&r.volume>=0&&r.volume<=100?r.volume:25,playlist:typeof r.playlist==='string'?r.playlist.slice(0,2048):'https://modernrobotics.northwestern.edu/nu-gm-book-resource/chapter-12-autoplay/'};
+const duration=phase=>settings[phase]*60000;
+const newId=()=>{try{return crypto.randomUUID();}catch{return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}};
+const fresh=phase=>({phase,mode:'ready',remaining:duration(phase),total:duration(phase),end:null,id:newId()});
+const candidate=raw.timer;
+const validTimer=candidate&&['focus','short','long'].includes(candidate.phase)&&['ready','paused','running'].includes(candidate.mode)&&Number.isFinite(candidate.remaining)&&candidate.remaining>=0&&(candidate.mode!=='running'||Number.isFinite(candidate.end));
+let timer=validTimer?{...candidate,id:typeof candidate.id==='string'?candidate.id:newId(),total:Number.isFinite(candidate.total)&&candidate.total>0?candidate.total:Math.max(candidate.remaining,duration(candidate.phase))}:fresh('focus');
+let tasks=Array.isArray(raw.tasks)?raw.tasks.filter(t=>t&&typeof t.id==='string'&&typeof t.text==='string').map(t=>({id:t.id,text:t.text,done:!!t.done})):[];
+let active=tasks.some(t=>t.id===raw.active&&!t.done)?raw.active:null;
+let notes=typeof raw.notes==='string'?raw.notes:'';
+let stats=raw.stats&&typeof raw.stats.date==='string'&&Number.isInteger(raw.stats.count)&&raw.stats.count>=0?raw.stats:{date:day(),count:0};
+let streak=Number.isInteger(raw.streak)&&raw.streak>=0?raw.streak:0;
+let lastCompleted=typeof raw.lastCompleted==='string'?raw.lastCompleted:null;
+let lastActivity=0, lastTick=Date.now(), message='Ready to focus.', audio=null, ambient=null, soundRequested=false, soundToken=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({settings,timer,tasks,active,notes,stats,streak,lastCompleted}));storageOK=true;}catch{storageOK=false;}$('saveStatus').textContent=storageOK?'Saved on this browser.':'Local saving unavailable. Workspace still works for this visit.';}
+function alignDay(){if(stats.date!==day()){stats={date:day(),count:0};save();}}
+function unlockAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return Promise.resolve(false);if(!audio)audio=new A();return (audio.state==='running'?Promise.resolve():audio.resume()).then(()=>audio.state==='running').catch(()=>false);}catch{return Promise.resolve(false);}}
+function chime(){try{if(!audio||audio.state!=='running')return;const start=audio.currentTime;[620,780].forEach((freq,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=start+i*.13;o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.035,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.18);});}catch{}}
+function canAutoStart(now,end,live){return settings.autoStart&&live&&now-end<=LIVE_GRACE_MS&&now-lastTick<=LIVE_GRACE_MS&&lastActivity>0&&now>=lastActivity&&now-lastActivity<=ACTIVITY_MS&&day(now)===day(end)&&document.visibilityState==='visible'&&document.hasFocus();}
+function running(phase,start){const next=fresh(phase);next.mode='running';next.end=start+next.remaining;return next;}
+function advance(now=Date.now(),sound=true,live=true){let ended=false;
+// A single saved state contains both the new phase and its count. A stale focus ID cannot be counted twice.
+while(timer.mode==='running'&&now>=timer.end){const end=timer.end;ended=true;
+if(timer.phase==='focus'){
+if(lastCompleted!==timer.id){if(stats.date!==day(end))stats={date:day(end),count:0};stats.count++;if(settings.longEnabled)streak++;lastCompleted=timer.id;}
+const isLong=settings.longEnabled&&streak>=settings.every;const next=isLong?'long':'short';if(isLong)streak=0;
+timer=running(next,end);message='Focus complete. Your break has started.';
+}else{
+const auto=canAutoStart(now,end,live);
+if(auto){timer=running('focus',now);message='Break complete. Next focus started.';}
+else{timer=fresh('focus');message=settings.autoStart?'Break complete. Auto-start held — press Start to continue.':'Break complete. Ready for your next focus session.';}
+// Do not replay missed focus cycles, even after a long sleep or reload.
+break;
+}}
+if(ended){save();if(sound&&now-lastTick<=LIVE_GRACE_MS)chime();}alignDay();lastTick=now;}
+function remaining(){return timer.mode==='running'?Math.max(0,timer.end-Date.now()):timer.remaining;}
+function render(){const ms=remaining(),n=Math.ceil(ms/1000),time=`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;const phase={focus:'Focus',short:'Break',long:'Long break'}[timer.phase];$('clock').textContent=time;$('phase').textContent=phase+(timer.mode==='paused'?' · Paused':'');document.title=`${time} · ${phase} | Studio Hours`;$('start').disabled=timer.mode==='running';$('start').textContent=timer.mode==='paused'?'Resume':'Start';$('pause').disabled=timer.mode!=='running';$('skip').hidden=timer.phase==='focus';$('status').textContent=message;$('currentTask').textContent=tasks.find(t=>t.id===active&&!t.done)?.text||'No task selected';$('count').textContent=stats.count;$('dateLabel').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});$('progress').style.width=`${Math.max(0,Math.min(100,(1-ms/timer.total)*100))}%`;}
+function tick(){advance();render();}
+// Do not treat programmatic events, page focus, or reopening as user activity.
+function activity(e){if(!e.isTrusted)return;const now=Date.now();if(now-lastTick>LIVE_GRACE_MS)advance(now,false,false);lastActivity=now;}
+for(const type of ['pointerdown','pointermove','keydown','touchstart','wheel'])document.addEventListener(type,activity,{capture:true,passive:true});
+function updateSettings(){for(const k of ['focus','short','long','every'])$(k).value=settings[k];$('longEnabled').checked=settings.longEnabled;$('autoStart').checked=settings.autoStart;$('longSettings').querySelectorAll('input').forEach(el=>el.disabled=!settings.longEnabled);}
+for(const k of ['focus','short','long','every'])$(k).addEventListener('change',()=>{advance();settings[k]=limit($(k).value,k==='every'?100:180,settings[k]);if(timer.mode==='ready')timer=fresh(timer.phase);updateSettings();save();render();});
+$('longEnabled').addEventListener('change',()=>{advance();settings.longEnabled=$('longEnabled').checked;if(!settings.longEnabled)streak=0;updateSettings();save();render();});
+$('autoStart').addEventListener('change',()=>{advance();settings.autoStart=$('autoStart').checked;save();render();});
+$('start').addEventListener('click',()=>{unlockAudio();advance();if(timer.mode!=='running'){timer.end=Date.now()+timer.remaining;timer.mode='running';message=timer.phase==='focus'?'Focus in progress.':'Enjoy your break.';save();}render();});
+$('pause').addEventListener('click',()=>{advance();if(timer.mode==='running'){timer.remaining=remaining();timer.end=null;timer.mode='paused';message='Timer paused.';save();}render();});
+$('reset').addEventListener('click',()=>{advance();const id=timer.id;if(timer.mode!=='ready'&&!window.confirm('Reset this active interval and discard its progress? Completed sessions will be kept.')){render();return;}advance();if(timer.id!==id){render();return;}timer=fresh(timer.phase);message='Timer reset.';save();render();});
+$('skip').addEventListener('click',()=>{advance();if(timer.phase!=='focus'){timer=fresh('focus');message='Break skipped. Ready to focus.';save();}render();});
+function renderTasks(){const list=$('tasks');list.replaceChildren();$('emptyTasks').hidden=tasks.length>0;for(const task of tasks){const li=document.createElement('li');li.className=task.done?'done':'';const check=document.createElement('input');check.type='checkbox';check.checked=task.done;check.setAttribute('aria-label','Complete '+task.text);check.addEventListener('change',()=>{task.done=check.checked;if(task.done&&active===task.id)active=null;save();renderTasks();render();});const label=document.createElement('span');label.className='tasktext';label.textContent=task.text;const select=document.createElement('button');select.className='taskbutton';select.type='button';select.textContent=active===task.id?'Working':'Focus';select.setAttribute('aria-pressed',String(active===task.id));select.setAttribute('aria-label','Work on '+task.text);select.disabled=task.done;select.addEventListener('click',()=>{active=active===task.id?null:task.id;save();renderTasks();render();});const del=document.createElement('button');del.className='taskbutton';del.type='button';del.textContent='×';del.setAttribute('aria-label','Delete '+task.text);del.addEventListener('click',()=>{tasks=tasks.filter(t=>t.id!==task.id);if(active===task.id)active=null;save();renderTasks();render();});li.append(check,label,select,del);list.append(li);}}
+$('addTask').addEventListener('submit',e=>{e.preventDefault();const text=$('taskInput').value.trim();if(!text)return;tasks.push({id:newId(),text,done:false});$('taskInput').value='';save();renderTasks();render();$('taskInput').focus();});
+$('notes').value=notes;$('notes').addEventListener('input',()=>{notes=$('notes').value;save();});
+// Procedural nonmusical sound, created only after an explicit user gesture.
+function stopAmbient(){if(!ambient)return;const a=ambient;ambient=null;try{const t=audio.currentTime;a.gain.gain.cancelScheduledValues(t);a.gain.gain.setTargetAtTime(0,t,.035);a.source.stop(t+.18);}catch{} }
+function setVolume(){if(ambient&&audio){const t=audio.currentTime;ambient.gain.gain.cancelScheduledValues(t);ambient.gain.gain.setTargetAtTime((settings.volume/100)*.22,t,.035);}}
+function noiseBuffer(kind){const rate=audio.sampleRate,len=rate*8,buffer=audio.createBuffer(1,len,rate),data=buffer.getChannelData(0);let slow=0,fast=0;for(let i=0;i<len;i++){const white=Math.random()*2-1;slow=.995*slow+.005*white;fast=.87*fast+.13*white;if(kind==='rain')data[i]=(.55*fast+.13*white)*(0.82+.18*Math.sin(i/len*Math.PI*4));else if(kind==='fan')data[i]=.85*fast+1.6*slow;else data[i]=.6*fast+.20*white;} // Blend endpoints to avoid a loop click.
+const fade=Math.min(Math.floor(rate*.025),Math.floor(len/2));for(let i=0;i<fade;i++){const a=i/fade;data[i]*=a;data[len-1-i]*=a;}return buffer;}
+async function startAmbient(){const token=++soundToken;stopAmbient();if(!soundRequested)return;const ok=await unlockAudio();if(token!==soundToken||!soundRequested)return;if(!ok){soundRequested=false;$('soundOn').checked=false;$('soundStatus').textContent='Audio unavailable in this browser.';return;}
+try{const kind=settings.soundKind,source=audio.createBufferSource(),high=audio.createBiquadFilter(),low=audio.createBiquadFilter(),gain=audio.createGain();source.buffer=noiseBuffer(kind);source.loop=true;high.type='highpass';high.frequency.value=kind==='fan'?45:kind==='rain'?220:90;low.type='lowpass';low.frequency.value=kind==='fan'?450:kind==='rain'?3100:1700;high.Q.value=low.Q.value=.55;gain.gain.value=0;source.connect(high);high.connect(low);low.connect(gain);gain.connect(audio.destination);source.onended=()=>{try{source.disconnect();high.disconnect();low.disconnect();gain.disconnect();}catch{}};ambient={source,gain};source.start();setVolume();$('soundStatus').textContent='Playing local '+({rain:'rain',static:'static',fan:'fan noise'}[kind])+'.';}catch{soundRequested=false;$('soundOn').checked=false;stopAmbient();$('soundStatus').textContent='Audio could not start.';}}
+$('soundKind').value=settings.soundKind;$('volume').value=settings.volume;$('volumeLabel').textContent=settings.volume+'%';
+$('soundOn').addEventListener('change',()=>{soundRequested=$('soundOn').checked;if(soundRequested)startAmbient();else{soundToken++;stopAmbient();$('soundStatus').textContent='Off. All sounds are generated locally.';}});
+$('soundKind').addEventListener('change',()=>{settings.soundKind=$('soundKind').value;save();if(soundRequested)startAmbient();});
+$('volume').addEventListener('input',()=>{settings.volume=Number($('volume').value);$('volumeLabel').textContent=settings.volume+'%';setVolume();save();});
+$('playlistUrl').value=settings.playlist;$('playlistUrl').addEventListener('input',()=>{settings.playlist=$('playlistUrl').value;save();$('playlistStatus').textContent='The default opens Northwestern’s videos on grasping and manipulation. Replace the link with your own playlist.';});
+$('playlistForm').addEventListener('submit',e=>{e.preventDefault();let url;try{url=new URL($('playlistUrl').value.trim());if(url.protocol!=='https:'||!url.hostname||url.username||url.password)throw Error();}catch{$('playlistStatus').textContent='Enter a valid HTTPS URL without embedded credentials.';return;}settings.playlist=$('playlistUrl').value;save();const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';document.body.append(a);a.click();a.remove();$('playlistStatus').textContent='Requested a new tab. Your browser may block pop-ups.';});
+updateSettings();renderTasks();if(timer.mode==='running')message=timer.phase==='focus'?'Focus in progress.':'Enjoy your break.';else if(timer.mode==='paused')message='Timer paused.';
+advance(Date.now(),false,false);save();render();setInterval(tick,250);
+// Reconcile elapsed time on resume, without auto-starting on the visibility/focus event itself.
+function reconcile(){advance(Date.now(),false,false);render();}
+document.addEventListener('visibilitychange',reconcile);window.addEventListener('pageshow',reconcile);window.addEventListener('focus',reconcile);window.addEventListener('pagehide',()=>{soundToken++;stopAmbient();soundRequested=false;$('soundOn').checked=false;$('soundStatus').textContent='Off. All sounds are generated locally.';});
+document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('keydown',unlockAudio,{once:true});
+})();
+</script>
+</body>
+</html>

@@ -13,3 +13,5 @@ A collection of small interactive projects by Reda Ould Oulhadj.
 [When should an agent say yes?](https://redafrix.github.io/robotics-sketchbook/shelfswap/) compares code checks with policy edits across eight simulated support requests. All people, orders and actions in this training example are fictional.
 
 [What a force peak hides](https://redafrix.github.io/robotics-sketchbook/signal-lab/) uses [UCI's Robot Execution Failures](https://doi.org/10.24432/C5M89N) to compare 463 robot recordings, explore six sensor channels and identify identical sequences. The page credits its authors and links to the CC BY 4.0 license.
+
+[A year in motion](https://redafrix.github.io/robotics-sketchbook/2026/) tells the story of 2026 in seven interactive illustrations. Lift the block, reveal collision shapes or compare robot trials from two different viewpoints.

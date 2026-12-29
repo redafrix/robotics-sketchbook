@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reda Ould Oulhadj | Robotics field notes</title>
+  <meta name="description" content="Explore one missed grasp with robotics engineer Reda Ould Oulhadj. Replay two paths, read about robotic manipulation and navigation, and take a printable debugging sheet.">
+  <meta name="theme-color" content="#e7e6fb">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="preload" href="./fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./index.css">
+  <script defer src="./rig.js"></script>
+  <script defer src="./draw.js"></script>
+  <script defer src="./replay.js"></script>
+</head>
+<body>
+  <a href="#intro" class="skip">Skip to the replay</a>
+  <header id="top">
+    <div class="wrap mast">
+      <a class="brand" href="#top"><img src="./mark.svg" alt="" width="44" height="44">Reda Ould Oulhadj</a>
+      <nav aria-label="On this page">
+        <a href="#work">Work</a>
+        <a href="#sheet">Field sheet</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="intro" aria-labelledby="headline">
+      <div class="wrap experiment">
+        <div class="story">
+          <h1 id="headline">I study why<br> robots miss.</h1>
+          <p>I'm Reda, a robotics engineer. At Institut Pascal, I used a robot’s recent motion and its model’s uncertainty to spot trouble while there was still time to change course.</p>
+        </div>
+
+        <div class="challenge">
+          <h2>One pick, two paths</h2>
+          <p>The block slides 56 mm after the robot chooses a target. Try both paths to see what a second look changes.</p>
+          <div class="choices" role="group" aria-label="Pick a strategy" hidden>
+            <button type="button" aria-pressed="true" id="keep" aria-controls="bench verdict">Keep the plan</button>
+            <button type="button" aria-pressed="false" id="replan" aria-controls="bench verdict">Replan</button>
+          </div>
+          <noscript><p>In the original plan, the fingers close on empty space. A second observation lets the arm shift left before closing. Turn on JavaScript to compare the motions.</p></noscript>
+        </div>
+
+        <div class="machine">
+          <svg id="bench" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="rig-title rig-desc" viewBox="0 0 728 500" width="728" height="500" fill="none">
+  <title id="rig-title">A two-link arm trying to pick up a moving block</title>
+  <desc id="rig-desc">The block slid 56 millimeters to the left. The arm is still aimed at the old location.</desc>
+  <defs>
+    <pattern id="dashshade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="1.5" height="6" fill="#241938" opacity=".58" />
+    </pattern>
+    <pattern id="dashlight" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="1.8" height="5" fill="#60567f" opacity=".3" />
+    </pattern>
+    <pattern id="gripgroove" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 1h8" stroke="#ada7cf" stroke-width="2" />
+    </pattern>
+    <pattern id="ruler" width="20" height="20" patternUnits="userSpaceOnUse" x="16" y="436">
+      <path d="M0 0v11M10 0v6" stroke="#241938" stroke-width="2" />
+    </pattern>
+    <g id="bolt">
+      <circle r="3.9" fill="#27233e" />
+      <path d="M-1.6 1.6l3.2-3.2" stroke="#dedcf2" stroke-width="1.5" />
+    </g>
+    <g id="joint">
+      <circle r="48" fill="#241938" stroke="#241938" stroke-width="4" />
+      <circle cx="3" cy="-3" r="44" stroke="#241938" stroke-width="3" fill="#fefff8" />
+      <circle cx="3" cy="-3" r="39" stroke="#aba8c8" stroke-width="4" />
+      <path d="M-30-10a34 34 0 0 1 36-26" stroke="#241938" stroke-width="2.5" />
+      <circle cx="3" cy="-3" r="30" fill="#3c295f" stroke="#241938" stroke-width="3" />
+      <circle cx="3" cy="-3" r="23" stroke="#9489b8" stroke-width="1.5" />
+      <circle cx="3" cy="-3" r="14" fill="#dcfb6a" stroke="#241938" stroke-width="3" />
+      <path d="M-4-3h14M3-10V4" stroke="#241938" stroke-width="3" />
+      <use href="#bolt" xlink:href="#bolt" x="27" y="-28" />
+      <use href="#bolt" xlink:href="#bolt" x="27" y="22" />
+      <use href="#bolt" xlink:href="#bolt" x="-21" y="22" />
+      <path d="M35-6v6" stroke="#fa733c" stroke-width="6" />
+    </g>
+    <g id="jaw" stroke="#241938" stroke-width="3" stroke-linejoin="round">
+      <path d="M-17 63h22v15l-9 12v37l-6 3h-7l-4-5V83z" fill="#fcfcf7" />
+      <path d="M-20 84l4-7h9l-8 12v35l5 5h-6l-4-5z" fill="#aba9c8" stroke="none" />
+      <path d="M-9 94h9v31h-9z" fill="#241938" />
+      <path d="M-8 96h6v27h-6z" fill="url(#gripgroove)" stroke="none" />
+      <use href="#bolt" xlink:href="#bolt" x="-10" y="76" />
+    </g>
+    <g id="locator" stroke="#686083" stroke-width="1.5">
+      <path d="M-7 0H7M0-7V7" />
+    </g>
+  </defs>
+
+  <g opacity=".6">
+    <path d="M565 330V30M116 44v376M228 44v376" stroke="#b5b2d6" stroke-dasharray="3 7" stroke-width="1.8" />
+    <use href="#locator" xlink:href="#locator" x="116" y="64" />
+    <use href="#locator" xlink:href="#locator" x="228" y="64" />
+    <use href="#locator" xlink:href="#locator" x="660" y="64" />
+    <use href="#locator" xlink:href="#locator" x="660" y="198" />
+    <path d="M565 76A254 254 0 0 0 311 330" stroke="#aca9d4" stroke-width="1.7" stroke-dasharray="5 6" />
+  </g>
+
+  <!-- Fixed work surface. Its ticks are spaced 5 mm apart. -->
+  <path d="M40 435h646v14H40z" fill="url(#ruler)" opacity=".56" />
+  <path d="M22 436h684" stroke="#241938" stroke-width="3.2" stroke-linecap="round" />
+  <path d="M478 438h199l-29 17H451z" fill="url(#dashlight)" />
+  <path d="M411 455h215" stroke="#938eb8" stroke-width="1.5" />
+
+  <!-- The target, its old location and the dimension line. -->
+  <g opacity="1.000" id="displaced">
+    <rect x="200" y="380" width="56" height="56" rx="8" stroke="#63558e" stroke-width="2.4" stroke-dasharray="6 5" />
+    <path d="M116 444v31m112-31v31m-112-17h112" stroke="#423360" stroke-width="2" />
+    <path d="M116 458l11-5v10zM228 458l-11-5v10z" fill="#423360" />
+    <text x="172" y="485" text-anchor="middle" fill="#423360" font-family="Source Sans 3,DejaVu Sans,sans-serif" font-weight="600" font-size="21">56 mm</text>
+  </g>
+  <g opacity="1" id="plan" fill="none" stroke="#5639ae" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="7 7">
+    <path id="route" d="M228.000 308.000H228V408" />
+    <path transform="translate(0.000 0.000)" id="cross" d="M218 408h20m-10-10v20" stroke-dasharray="none" />
+  </g>
+  <path opacity="1.000" transform="translate(0.000 0.000)" id="shadow" d="M88 438h56l-13 12H75z" fill="url(#dashlight)" />
+  <g id="object" transform="translate(116.000 408.000)" stroke="#241938" stroke-width="3.1">
+    <rect x="-28" y="-28" width="56" height="56" rx="8" fill="#fc783e" />
+    <path d="M-20-19h32" stroke="#ffd99b" stroke-linecap="round" />
+    <path d="M-26 9h52v10q0 7-7 7h-38q-7 0-7-7z" fill="url(#dashshade)" stroke="none" />
+    <circle r="7" stroke-width="2.5" fill="#ffb57d" />
+    <circle r="2" stroke="none" fill="#241938" />
+  </g>
+
+  <!-- Cast pedestal. -->
+  <g stroke="#241938" stroke-linejoin="round" stroke-width="3.5">
+    <path d="M499 344l-11 60h153l-13-61z" fill="#b9b5d3" />
+    <path d="M515 331l-16 72h116l-13-72z" fill="#fdfdf6" />
+    <path d="M509 347h96l8 24-106 14z" fill="url(#dashlight)" stroke="none" />
+    <path d="M481 402h168l16 17v16H465v-16z" fill="#aba6cc" />
+    <path d="M481 402h146l14 17H465z" fill="#fefef9" />
+    <path d="M465 419h200v16H465z" fill="#413259" />
+    <path d="M486 426h129" stroke="#9088b3" stroke-width="3" />
+    <rect x="513" y="383" width="46" height="12" rx="3" stroke-width="2" fill="#dcfb6a" />
+    <path d="M518 394l7-10m4 10 7-10m4 10 7-10m4 10 6-9" stroke-width="4" />
+    <use href="#bolt" xlink:href="#bolt" x="486" y="411" />
+    <use href="#bolt" xlink:href="#bolt" x="622" y="411" />
+  </g>
+  <g id="braid" stroke-linejoin="round" fill="none">
+    <path d="M624 383C686 266 566.503 35.865 445.503 105.865C370.503 40.865 185.000 120.000 235.000 204.000" class="lead" stroke="#241938" stroke-width="13" />
+    <path d="M624 383C686 266 566.503 35.865 445.503 105.865C370.503 40.865 185.000 120.000 235.000 204.000" class="lead" stroke="#756595" stroke-width="4" stroke-dasharray="3 6" />
+  </g>
+
+  <!-- Upper link, exactly 254 units between pivots. -->
+  <g transform="translate(565.000 330.000) rotate(-118.064)" id="upper" stroke="#241938" stroke-linejoin="round" stroke-width="3.8">
+    <path d="M1-54L208-35L257-37A38 38 0 0 1 257 39L202 35L1 54Z" fill="#ada8ca" />
+    <path d="M-1-42L214-29L252-34V34L209 33L-1 52Z" fill="#fcfdf8" />
+    <path d="M26-24l153 10 15 13-27 21L11 39z" fill="#e1e0f0" stroke="none" />
+    <path d="M57-39l138 9 10 19-17 24L61 30l-12-33z" fill="#dcfb6a" stroke-width="2.8" />
+    <path d="M74 29l112-16 18-22-12 30L80 37Z" stroke="none" fill="url(#dashshade)" />
+    <path d="M103-33l-8 54M168-28l-5 44" stroke-width="2" />
+    <path d="M113-18l-3 21m13-20-3 19m13-18-3 17m13-16-2 14m11-13-2 12" stroke-width="4.4" stroke-linecap="round" />
+    <use href="#bolt" xlink:href="#bolt" x="72" y="-13" />
+    <use href="#bolt" xlink:href="#bolt" x="183" y="-10" />
+    <path d="M72 44l96-10" stroke="#fff" stroke-width="3" />
+  </g>
+  <use href="#joint" xlink:href="#joint" transform="translate(565 330) scale(1.24)" />
+
+  <!-- Forearm. The angled inset follows the taper from the elbow. -->
+  <g transform="translate(445.503 105.865) rotate(156.597)" id="fore" stroke="#241938" stroke-linejoin="round" stroke-width="3.6">
+    <path d="M0-43L174-29l28-7h36l13 17v40l-13 14h-36l-27-6L-1 42Z" fill="#aaa4cb" />
+    <path d="M2-27l177 7 28-8h32v61h-32l-31-5L0 41z" fill="#fefef9" />
+    <path d="M41-25l128 5-12 15-89 6z" fill="url(#dashlight)" stroke="none" />
+    <path d="M53-10l94 7 8 13-10 12-92 5-8-17z" stroke-width="2.3" fill="#d2cfea" />
+    <path d="M67 8h69" stroke-linecap="round" stroke-width="6" />
+    <path d="M77 8h31" stroke="#dcfb6a" stroke-width="3" stroke-linecap="round" />
+    <path d="M162-22l12 16v34M172-24l11 15v38" stroke-width="2.3" />
+    <path d="M194-32l7 17v49h14v-67z" fill="#241938" />
+    <path d="M204-19l2 41" stroke="#9185b5" stroke-width="2" />
+    <use href="#bolt" xlink:href="#bolt" x="185" y="-15" />
+  </g>
+  <use transform="translate(445.503 105.865)" id="elbow" href="#joint" xlink:href="#joint" />
+
+  <!-- The tool is held vertical while the links move. -->
+  <g transform="translate(228.000 200.000)" id="wrist" stroke="#241938" stroke-linejoin="round" stroke-width="3.5">
+    <use id="leftJaw" href="#jaw" xlink:href="#jaw" transform="translate(-46.000 0.000)" />
+    <use id="rightJaw" href="#jaw" xlink:href="#jaw" transform="translate(46.000 0.000) scale(-1 1)" />
+    <path d="M-23 11h46v41h-46z" fill="#332849" />
+    <path d="M-22 34h44m-44 7h44" stroke="#bdb9d6" stroke-width="2.8" />
+    <path d="M-45 44h90l20 9v20H-65V53z" fill="#a29abe" />
+    <path d="M-45 44h76l18 11v17H-65V53z" fill="#fefdf5" />
+    <rect x="-58" y="54" width="116" height="12" rx="3" fill="#241938" />
+    <path d="M-49 60h86" stroke="#9184ba" stroke-width="3" />
+    <rect x="-13" y="48" width="26" height="22" rx="3" fill="#dcfb6a" stroke-width="2.6" />
+    <path d="M-6 55l6 7 6-7" stroke-width="2.5" />
+    <use href="#joint" xlink:href="#joint" transform="scale(.77)" />
+  </g>
+</svg>
+          <div class="player" hidden>
+            <div class="transport">
+              <button type="button" class="play" id="play" aria-controls="bench" aria-label="Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true" width="23" height="23">
+                  <path id="playSymbol" fill="currentColor" d="M5 3l16 9-16 9z"/>
+                </svg>
+              </button>
+              <input id="time" type="range" min="0" max="5.4" step="0.05" value="1.8" aria-label="Replay time in seconds" aria-describedby="verdict">
+              <span class="time" aria-hidden="true"><span id="elapsed">1.8</span> / 5.4 s</span>
+            </div>
+            <p class="verdict" id="verdict" role="status" aria-atomic="true">The block moved. The dashed outline marks the old target.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap about-model">
+        <details>
+          <summary>How this illustration works</summary>
+          <p>These are invented positions and times. The arm has two rigid links, 127 and 118.5 mm long. At each instant, the drawing solves for the elbow angle needed to put the wrist on its path. The fingers stay vertical.</p>
+          <p>At 2 seconds the second strategy reads the new position once, then moves sideways before descending. This example assumes perfect sensing and a rigid grasp. The real research below deals with uncertainty.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap notes" aria-labelledby="work">
+      <h2 id="work">Notes from the bench</h2>
+      <article class="entry">
+        <figure>
+          <svg role="img" aria-labelledby="disagree" viewBox="0 0 280 165" width="280" height="165" fill="none">
+            <title id="disagree">Three proposed paths start together and fan out as they approach a block.</title>
+            <path d="M38 118C139 117 141 55 231 27V130C152 78 132 131 38 118Z" fill="#dddaf4"/>
+            <g stroke="#241938" stroke-width="3">
+              <path d="M37 118C149 115 131 48 229 28M37 118C147 140 161 70 229 130" stroke-dasharray="6 5"/>
+              <path d="M37 118C139 117 153 68 228 78" stroke="#5736aa" stroke-width="5"/>
+              <circle cx="37" cy="118" r="12" fill="#dcfb6a"/>
+              <rect x="215" y="65" width="26" height="26" rx="4" fill="#fa733c"/>
+              <path d="M218 20l12 8-7 12m-5 90h12l-2-12"/>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <h3>Can a robot flag a bad move early?</h3>
+          <p>At Institut Pascal, I built a Transformer in PyTorch that scored the risk of a failed manipulation. It combined recent robot states with uncertainty and disagreement among actions proposed by a vision-language-action model.</p>
+          <details>
+            <summary>What I tested</summary>
+            <p>I used those scores to choose a lower-risk action or replan earlier. I compared missed failures and false alarms across six changes in test conditions. Catching a bad move matters, but so does letting a good move finish.</p>
+            <p>I also collected demonstrations on a Franka Research 3 arm with ROS 2 and MoveIt, checked the alignment of images, states and actions, and reviewed failed trials on hardware.</p>
+          </details>
+        </div>
+      </article>
+      <article class="entry">
+        <figure>
+          <svg role="img" aria-labelledby="paths" viewBox="0 0 280 165" width="280" height="165" fill="none">
+            <title id="paths">Two routes through the same arrangement of obstacles.</title>
+            <g stroke="#241938" stroke-width="3" stroke-linejoin="round">
+              <path d="M44 21h82v20H66v29H44zm129 19h24v72h-24zM82 88h50v49h-22v-28H82z" fill="#ada7d3"/>
+              <path d="M44 20h82v7H44zm129 19h24v7h-24zM82 87h50v7H82z" fill="#f1effe"/>
+              <path d="M48 124C29 85 77 63 108 63C181 63 128 15 218 19Q244 23 235 62" stroke="#5639ae" stroke-width="4.5"/>
+              <path d="M48 124C78 145 121 150 178 140S219 92 235 62" stroke-dasharray="7 5"/>
+              <circle cx="235" cy="62" r="12" fill="#fa733c"/>
+              <rect x="34" y="110" width="28" height="28" rx="6" fill="#dcfb6a" transform="rotate(-30 48 124)"/>
+              <path d="M43 125l2-7 8 3"/>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <h3>Same obstacles, different policies</h3>
+          <p>I simulated more than 200 mobile robots in parallel in Genesis. I built the reward and evaluation logic, then compared two reinforcement learning algorithms, SAC and PPO, on the same obstacle-avoidance task.</p>
+          <details>
+            <summary>Why the setup matters</summary>
+            <p>A robot that stands still can avoid every obstacle. That makes collision counts alone a poor measure of navigation. I want to know whether a robot gets where it needs to go and what it does along the way.</p>
+          </details>
+        </div>
+      </article>
+      <article class="entry">
+        <figure>
+          <svg role="img" aria-labelledby="geometry" viewBox="0 0 280 165" width="280" height="165" fill="none">
+            <title id="geometry">A dashed collision boundary overlaid on a robot base.</title>
+            <g stroke="#241938" stroke-width="3" stroke-linejoin="round">
+              <path d="M61 84l80 37 78-36v21l-78 35-80-36z" fill="#ada7d3"/>
+              <path d="M61 84l76-35 82 36-78 36z" fill="#e7e6fb"/>
+              <path d="M88 68l51 24 48-23v14l-48 24-51-24z" fill="#dcfb6a"/>
+              <path d="M88 68l49-22 50 23-48 23z" fill="#f1fcd6"/>
+              <path d="M139 92v14m2 15v20"/>
+              <ellipse cx="93" cy="111" rx="13" ry="17" transform="rotate(-30 93 111)" fill="#241938"/>
+              <ellipse cx="186" cy="111" rx="13" ry="17" transform="rotate(30 186 111)" fill="#241938"/>
+              <circle cx="91" cy="111" r="5" fill="#fa733c"/><circle cx="188" cy="111" r="5" fill="#fa733c"/>
+              <path d="M43 52l95-40 98 42-96 45zm0 0v55l97 44 96-45V54m-96 45v52" stroke="#5639ae" stroke-dasharray="6 4" stroke-width="2.4"/>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <h3>What shape does the planner see?</h3>
+          <p>A robot’s visible shell and its collision model can differ. My open-source tool, Frix URDF Doctor, checks ROS 2 robot descriptions, shows collision geometry in 3D and exports reports you can read offline.</p>
+          <a class="inline" href="https://github.com/redafrix/frix-urdf-doctor">Explore the code on GitHub<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M3 3h10v10"/></svg></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="take" aria-labelledby="sheet">
+      <div class="wrap download">
+        <div>
+          <h2 id="sheet">Take it to the lab</h2>
+          <p>Did the block move, did the observation arrive late, or did the fingers close too soon? Use this field sheet to line up the evidence, record a competing explanation and plan a single change for the next trial.</p>
+          <a class="download-link" href="./missed-grasp.pdf" download="Reda-Ould-Oulhadj-grasp-review.pdf">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            Download the field sheet
+          </a>
+          <p class="file-info">Two-page PDF with a worked example and a blank worksheet</p>
+        </div>
+        <img src="./sheet.webp" width="640" height="905" loading="lazy" decoding="async" alt="Preview of the blank grasp review sheet, with space to map observations against commands.">
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" id="contact">
+    <div>
+      <h2>Let’s talk robotics.</h2>
+      <p>Reda Ould Oulhadj<br>Master’s in Automation and Robotics<br>Université Clermont Auvergne, 2026</p>
+    </div>
+    <div class="links">
+      <a class="inline" href="https://www.linkedin.com/in/reda-ould-oulhadj-928878328/">Contact me on LinkedIn<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M3 3h10v10"/></svg></a>
+      <a class="inline" href="https://github.com/redafrix">My projects on GitHub<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M3 3h10v10"/></svg></a>
+    </div>
+    <a class="top-link" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <title>Pen plotter</title>
+  <g stroke="#113656" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37 39 27 9 10 19v5" fill="none" stroke-width="9"/>
+    <path d="M37 39 27 9 10 19v5" fill="none" stroke="#88C7EB" stroke-width="3"/>
+    <circle cx="27" cy="9" r="6" fill="#fdc03c"/>
+    <circle cx="37" cy="37" r="7" fill="#fff"/>
+    <path d="m6 22 1 7 3 4 3-4 1-7Z" fill="#fff" stroke-width="3"/>
+    <path d="M3 41h19" stroke="#194DC7" stroke-width="5"/>
+  </g>
+</svg>

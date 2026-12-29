@@ -1,0 +1,329 @@
+@font-face {
+  font-family: Archivo;
+  src: url("../signal-lab/archivo.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: Source Sans;
+  src: url("../fieldnotes/fonts/source-sans-3.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --ink: #113656;
+  --sky: #e9f4f9;
+  --muted: #3d5a70;
+  --blue: #134dcc;
+  --orange: #b73717;
+  --edge: clamp(20px, 5.85vw, 108px);
+  --heading: Archivo, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font: 400 1rem/1.45 Source Sans, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box }
+body, h1, h2, h3, ul, li, p, figure { margin: 0 }
+html { scroll-padding-top: 20px; text-size-adjust: 100% }
+h1, h2, h3, strong, button, nav, .lab { font-family: var(--heading) }
+button, a { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button { cursor: pointer; border: 0; background: none; padding: 0; line-height: 1.2 }
+a { text-underline-offset: .22em; text-decoration-thickness: .075em }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #6b298b;
+  outline-offset: 5px;
+}
+img, svg { display: block; max-width: 100% }
+[hidden] { display: none !important }
+.vh, .skip:not(:focus) {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: absolute; top: 1rem; left: 1.5rem;
+  z-index: 4; background: #fff; padding: .8rem 1.25rem;
+}
+.wrap {
+  width: min(100% - 2 * var(--edge), 82rem);
+  margin-inline: auto;
+}
+.mast, .feature { background: var(--sky) }
+.mast .wrap, .identity, nav, nav a { display: flex; align-items: center }
+.mast .wrap {
+  justify-content: space-between;
+  padding-block: clamp(22px, 2.45vw, 40px);
+  gap: 1.2rem;
+}
+.identity { gap: .78rem; line-height: 1.22 }
+.identity strong {
+  display: block;
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  letter-spacing: -.025em; font-weight: 745;
+}
+.identity span { color: var(--muted); font-size: 1.04rem }
+nav { gap: clamp(18px, 2.6vw, 48px) }
+nav a {
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 625;
+  font-size: clamp(.98rem, 1.25vw, 1.1rem);
+  letter-spacing: -.02em;
+  text-decoration: none;
+}
+nav a:hover { text-decoration: underline }
+.experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  grid-template-areas: "title figure" "copy figure" "buttons figure" "lab figure";
+  grid-template-rows: auto auto auto auto;
+  align-content: center;
+  align-items: start;
+  padding-top: clamp(26px, 2.7vw, 58px);
+  padding-bottom: clamp(56px, 5.45vw, 100px);
+}
+h1 {
+  grid-area: title;
+  font-weight: 795;
+  font-stretch: 89%;
+  font-size: clamp(3.2rem, 5.95vw, 5.75rem);
+  line-height: .96;
+  letter-spacing: -.047em;
+  margin-left: -.035em;
+  text-wrap: balance;
+  align-self: end;
+}
+.problem {
+  grid-area: copy;
+  display: grid;
+  padding-top: clamp(18px, 1.8vw, 30px);
+  font-size: clamp(1.17rem, 1.65vw, 1.53rem);
+  max-width: min(97%, 37ch);
+  line-height: 1.37;
+  text-wrap: pretty;
+  color: #23465d;
+}
+.problem p { grid-area: 1 / 1 }
+.problem [aria-hidden] { visibility: hidden; pointer-events: none }
+.problem strong { font-family: inherit; font-weight: 725 }
+.instrument {
+  position: relative; grid-area: figure;
+  align-self: center;
+  margin: -.65rem -3.2% -.65rem 0;
+}
+#plot { width: 100%; height: auto }
+.draw {
+  position: absolute;
+  inset: 9% auto auto 3.2%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: .4rem .3rem;
+  line-height: 1.1;
+  font-size: clamp(.94rem, 1.14vw, 1.08rem);
+  font-weight: 645;
+  color: #264d6a;
+}
+.draw:hover { text-decoration: underline; text-underline-offset: .18em }
+#answers { grid-area: buttons; padding-block: clamp(22px, 2.6vw, 40px) }
+.choices { display: flex; gap: clamp(11px, 1.1vw, 16px) }
+.choices button {
+  --trace: var(--blue);
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .72em;
+  background: #fff; color: var(--trace);
+  box-shadow: 0 3px 0 var(--trace);
+  border: 2px solid currentColor;
+  border-radius: .6rem;
+  min-height: 53px;
+  padding: .72em 1.3em;
+  font-weight: 670;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+#guess-b { --trace: var(--orange) }
+.choices button[aria-pressed="true"], .choices button:active {
+  background: var(--trace);
+  color: white;
+  border-color: var(--trace);
+  box-shadow: none;
+  transform: translateY(3px);
+}
+.choices i {
+  display: block;
+  flex: none;
+  width: .73em; height: .73em;
+  border-radius: 50%;
+  border: .175em solid currentColor;
+}
+#guess-b i { border-radius: 0; transform: rotate(45deg); background: currentColor; width: .63em; height: .63em }
+.lab {
+  grid-area: lab;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 625;
+  font-size: clamp(1rem, 1.27vw, 1.17rem);
+  letter-spacing: -.018em;
+  gap: .58em;
+  color: #163f5d;
+  text-decoration-color: #7098b3;
+  text-wrap: pretty;
+  line-height: 1.4;
+  min-height: 35px;
+}
+.lab svg { flex: 0 0 19px }
+.lab:hover, footer a:hover { text-decoration-color: currentColor; color: var(--blue) }
+.work { padding-block: clamp(46px, 4vw, 72px) clamp(65px, 7vw, 130px) }
+.work h2 {
+  font-size: clamp(2.15rem, 3.4vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -.044em;
+  font-stretch: 95%;
+  font-weight: 745;
+  margin-bottom: clamp(23px, 2.45vw, 46px);
+}
+.shelf {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(32px, 4.25vw, 70px) clamp(22px, 2.55vw, 42px);
+}
+.shelf li { grid-column: span 2 }
+.shelf .lead { grid-column: span 3 }
+.shelf a { display: block; border-radius: .6rem; text-decoration: none }
+.cover {
+  aspect-ratio: 3/2;
+  background: var(--sky);
+  position: relative;
+  border-radius: .7rem;
+  overflow: hidden;
+}
+.cover img { display: block; width: 100%; height: auto }
+.cover::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  border: 1px solid #1435531a;
+}
+.shelf h3 {
+  margin-top: clamp(16px, 1.6vw, 24px);
+  font-size: clamp(1.4rem, 1.78vw, 1.8rem);
+  font-weight: 710;
+  line-height: 1.12; letter-spacing: -.032em;
+  text-wrap: pretty;
+}
+.lead h3 { font-size: clamp(1.58rem, 2.25vw, 2.15rem); letter-spacing: -.036em }
+.shelf p {
+  max-width: 51ch;
+  font-size: clamp(1.15rem, 1.38vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: .48rem;
+  text-wrap: pretty;
+}
+.shelf a:is(:hover, :focus-visible) h3 { color: var(--blue); text-decoration: underline; text-underline-offset: .18em }
+.fallback { display: grid; gap: 14px; padding-left: 1.1rem }
+footer { background: var(--sky); padding-block: clamp(45px, 4.25vw, 76px) }
+.credits {
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  line-height: 1.45;
+  font-size: 1.03rem;
+  color: var(--muted);
+}
+.credits h2, .credits strong { font-size: 1.17rem; font-weight: 685; color: var(--ink); letter-spacing: -.01em }
+.credits p { text-wrap: pretty; max-width: 70ch; margin-top: .45rem }
+.credits a { color: var(--ink) }
+.end { flex: none; text-align: right }
+.end a { display: inline-block; margin-top: 1.1rem; font-weight: 600 }
+@media (hover: hover) {
+  .choices button:hover:not([aria-pressed="true"]) { background-color: var(--trace); color: #fff; border-color: var(--trace); box-shadow: 0 3px 0 var(--ink) }
+}
+@media (max-width: 68rem) {
+  :root { --edge: 4.8vw }
+  .instrument { margin-left: -.2rem }
+  .problem { max-width: 98% }
+  .choices button { padding-inline: 1em }
+  .lab { max-width: 96% }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .shelf li, .shelf .lead { grid-column: span 1 }
+  .shelf h3, .shelf .lead h3 { font-size: clamp(1.45rem, 2.45vw, 1.71rem) }
+  .draw { top: 4% }
+}
+@media (max-width: 54rem) {
+  :root { --edge: clamp(20px, 5.5vw, 50px) }
+  .experiment {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "copy" "figure" "buttons" "lab";
+    grid-template-rows: auto;
+    max-width: 43rem;
+    padding-top: clamp(24px, 4vw, 45px);
+    padding-bottom: clamp(36px, 7vw, 60px);
+  }
+  h1 { font-size: clamp(2.7rem, 9.1vw, 4.25rem) }
+  .problem { max-width: 48ch; font-size: clamp(1.17rem, 3vw, 1.35rem) }
+  .instrument { margin: .4rem -2.7% .2rem; width: auto; max-width: 105.4% }
+  #answers { padding-block: 4px 24px }
+  .choices { gap: 14px }
+  .choices button { padding-inline: 1.25em; font-size: 1.16rem }
+  .lab { font-size: 1.06rem }
+  .credits { gap: 2rem; flex-direction: column }
+  .end { text-align: left }
+  .end a { margin-top: .6rem }
+}
+@media (max-width: 39rem) {
+  .shelf { grid-template-columns: minmax(0, 1fr) }
+  .shelf li { display: block }
+  .shelf p { max-width: none }
+  .shelf h3, .shelf .lead h3 { font-size: 1.52rem }
+  .choices button { flex: 1; padding-inline: .32rem }
+  .draw { top: 7%; left: 2.4%; font-size: .96rem }
+  .lab { max-width: none }
+  .identity { gap: .44rem }
+  .identity img { width: 34px; height: auto }
+  .identity strong { font-size: 1rem }
+  .identity span { font-size: .95rem }
+  nav { gap: 14px }
+  nav a { font-size: .94rem }
+  nav svg { display: none }
+  .mast .wrap { gap: 12px; padding-block: 16px }
+}
+@media (max-width: 29rem) {
+  nav { gap: 12px }
+  .draw { font-size: clamp(.76rem, 3.45vw, .88rem); top: 4%; gap: 4px; padding: .1rem }
+  .draw svg { width: 15px }
+  .problem { padding-top: 13px }
+  .lab { font-size: 1rem }
+  .lab svg { width: 16px; flex-basis: 16px }
+  .instrument { margin-inline: -4%; max-width: 108% }
+}
+@media (max-width: 23rem) {
+  .identity img { display: none }
+  .identity strong, nav a { font-size: .9rem }
+  .identity span { font-size: .87rem }
+  .identity { min-width: 0 }
+  nav { gap: 10px }
+  .draw { left: 3%; top: -1% }
+  .draw svg { display: none }
+  .lab svg { display: none }
+}
+@media (forced-colors: active) {
+  .choices button, .draw { border: 2px solid ButtonText }
+  .choices button[aria-pressed="true"] { border-color: Highlight; outline: 1px solid Highlight; outline-offset: 2px }
+  #plot { forced-color-adjust: none }
+}
+@media print {
+  .draw, #answers, nav, .end a { display: none }
+  .shelf li, .instrument { break-inside: avoid }
+}

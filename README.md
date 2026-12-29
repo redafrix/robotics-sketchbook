@@ -7,3 +7,7 @@ A collection of small interactive projects by Reda Ould Oulhadj.
 [I study why robots miss](https://redafrix.github.io/robotics-sketchbook/fieldnotes/) is a hands-on robotics portfolio. Compare two paths after a block moves, then download a grasp review worksheet.
 
 [Robot Run Triage](https://github.com/redafrix/robot-run-triage) is a reusable Codex skill for debugging robot experiments. The example shows how a robot can appear to improve even as it fails more often in each scene.
+
+[The flights that vanished](https://redafrix.github.io/robotics-sketchbook/flights/) follows four SQL regressions through a real five-day sample of U.S. domestic flights. Change the denominator yourself, then read the advisory for travelers.
+
+[When should an agent say yes?](https://redafrix.github.io/robotics-sketchbook/shelfswap/) compares code checks with policy edits across eight simulated support requests. All people, orders and actions in this training example are fictional.

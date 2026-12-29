@@ -11,3 +11,5 @@ A collection of small interactive projects by Reda Ould Oulhadj.
 [The flights that vanished](https://redafrix.github.io/robotics-sketchbook/flights/) follows four SQL regressions through a real five-day sample of U.S. domestic flights. Change the denominator yourself, then read the advisory for travelers.
 
 [When should an agent say yes?](https://redafrix.github.io/robotics-sketchbook/shelfswap/) compares code checks with policy edits across eight simulated support requests. All people, orders and actions in this training example are fictional.
+
+[What a force peak hides](https://redafrix.github.io/robotics-sketchbook/signal-lab/) uses [UCI's Robot Execution Failures](https://doi.org/10.24432/C5M89N) to compare 463 robot recordings, explore six sensor channels and identify identical sequences. The page credits its authors and links to the CC BY 4.0 license.

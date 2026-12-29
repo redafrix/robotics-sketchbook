@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <meta name="description" content="Two robot force traces have the same peak and very different endings. Compare all 463 records in UCI’s Robot Execution Failures dataset, one sample at a time.">
+  <title>What a force peak hides | Signal lab by Reda Ould Oulhadj</title>
+  <link rel="icon" href="gripper.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="signals.js"></script>
+  <script defer src="instrument.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#compare">Skip to the comparison</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top" id="top"><img src="gripper.svg" width="38" height="38" alt="">Signal lab</a>
+    <nav aria-label="On this page">
+      <a href="#explore">Explore data</a>
+      <a href="#method">Method</a>
+    </nav>
+    <span class="byline">Reda Ould Oulhadj</span>
+  </header>
+  <main>
+    <noscript><div class="wrap">Enable JavaScript to compare the sensor records. All measurements are bundled locally. <a href="https://doi.org/10.24432/C5M89N">View the UCI data.</a></div></noscript>
+    <section class="wrap compare" id="compare" aria-label="Compare two robot records">
+      <div class="intro">
+        <h1>What a force peak hides</h1>
+        <p id="lead">Two robot records reach the same peak. After 15 readings, one retains 86% of that force magnitude. The other retains just 22%.</p>
+        <div class="presets" role="group" aria-label="Guided comparisons">
+          <button type="button" class="preset" data-case="peak" aria-pressed="true">Same peak</button>
+          <button type="button" class="preset" data-case="repeat" aria-pressed="false">Shared trace</button>
+        </div>
+      </div>
+      <figure class="scope" aria-labelledby="mainTitle">
+        <div class="scopehead">
+          <h2 id="mainTitle" class="sr">Sensor readings in a 315 millisecond window</h2>
+          <label class="picker"><span class="sr">Measure shown in the plot</span>
+            <select id="measure" aria-label="Measure shown in the plot"><option value="0">Force magnitude</option><option value="1">Torque magnitude</option></select>
+          </label>
+          <span class="window">315 ms window</span>
+        </div>
+        <div id="trace" class="chart"></div>
+        <div class="readout">
+          <div class="samplehead">
+            <label for="sample">Sample <b id="current">15</b><span> / 15</span></label>
+            <div class="values"><span><i class="glyph a"></i><span class="sr">A </span><b id="valueA"></b></span>
+            <span><i class="glyph b"></i><span class="sr">B </span><b id="valueB"></b></span></div>
+          </div>
+          <input type="range" min="1" max="15" value="15" id="sample" aria-describedby="hint">
+          <p id="hint">Drag the slider or choose a point on the plot. Values use the source scale.</p>
+        </div>
+      </figure>
+      <div class="keys">
+        <div class="keyHead"><span>Choose two records</span><button type="button" id="reset">Reset</button></div>
+        <div id="slotA" class="slot">
+          <label for="recordA"><i class="glyph a"></i> A<span class="sr">, first record</span></label>
+          <div><select id="recordA"></select><p id="noteA"></p></div>
+        </div>
+        <div id="slotB" class="slot">
+          <label for="recordB"><i class="glyph b"></i> B<span class="sr">, second record</span></label>
+          <div><select id="recordB"></select><p id="noteB"></p></div>
+        </div>
+      </div>
+      <div class="detail">
+        <details id="channels">
+          <summary>Inspect all six channels</summary>
+          <p>Each panel uses its own vertical scale. Both records share that scale within the panel. Select any point to move the sample marker across all six.</p>
+          <div id="channelPlot" class="miniGrid"></div>
+          <details id="tableDetails"><summary>Read the 15 samples in a table</summary>
+            <div id="tables"></div>
+          </details>
+        </details>
+        <a id="download" href="#" download="signal-lab-pair.csv">
+          <svg width="16" height="17" viewBox="0 0 16 17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 1v10m-4-4 4 4 4-4M2 12v3h12v-3"/></svg>
+          Pair CSV
+        </a>
+      </div>
+    </section>
+    <section id="explore" class="explore">
+      <div class="wrap">
+        <div class="explorehead">
+          <h2>How often does a trace repeat?</h2>
+          <p>The five tasks contain <strong>463 labeled records</strong> but only <strong>251 distinct signals</strong>. A single set of 90 sensor values can describe the direction of a collision in one file and the position of a part in another.</p>
+        </div>
+        <div class="explorer">
+          <div class="distribution">
+            <h3>Records per signal</h3>
+            <p>Choose a bar to isolate signals that occur that many times across all five files.</p>
+            <div class="bars" id="bars" role="group" aria-label="Filter by total appearances of the same signal"></div>
+            <div class="barfoot"><span>Counts of distinct signals</span><button type="button" id="clearBar">Show all</button></div>
+            <p class="finding">One signal occurs six times. Two records in the same file even give it different labels.</p>
+            <button type="button" id="showSix" class="lightBtn">Compare those labels</button>
+          </div>
+          <div class="scatter">
+            <div class="scatterhead">
+              <h3>Peak and final force</h3>
+              <label><span class="sr">Task file</span><select id="task" aria-label="Task file"></select></label>
+            </div>
+            <p id="scatterCount" aria-live="polite"></p>
+            <div id="cloud" class="chart"></div>
+            <p class="plotNote">Both axes use a log scale. Near the diagonal, the last reading is close to the peak. Choose a dot or a record below to inspect it.</p>
+            <div class="browse">
+              <label for="inspect">Record</label><select id="inspect"></select>
+              <div id="inspectText"></div>
+              <div class="apply" role="group" aria-label="Compare this record in the main chart">
+                <button type="button" id="asA"><i class="glyph a"></i>Set as A</button>
+                <button type="button" id="asB"><i class="glyph b"></i>Set as B</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap method" id="method" aria-labelledby="methodHead">
+      <h2 id="methodHead">Reading the evidence</h2>
+      <div>
+        <h3>Why peaks can mislead</h3>
+        <p>In the approach-to-grasp task, record 68 is labeled normal and record 82 is labeled front collision. Their highest squared force magnitudes both equal 3,368. One peaks at sample 7 and the other at sample 2. By sample 15, their magnitudes are 50.0 and 12.7. A single maximum loses both timing and shape.</p>
+        <p>Each magnitude is the square root of the sum of the three squared axis readings. The peak is the largest of the 15 magnitudes. Percent retained divides the last magnitude by that peak. The instrument rounds only for display. It keeps force and torque separate.</p>
+      </div>
+      <div>
+        <h3>How signals were matched</h3>
+        <p>Two rows match only if all six signed readings at every sample are identical and in the same order. The source labels remain intact. Each of the 47 transfer records matches its counterpart in the part-position file. The plot draws one dot per distinct signal in the current selection. Dot positions can overlap.</p>
+        <p>Counting distinct sequences cannot establish the number of physical trials. When evaluating a model on pooled files, keep exact matches in the same split so an identical signal cannot appear in both training and test sets.</p>
+      </div>
+      <div>
+        <h3>What this window can tell us</h3>
+        <p>UCI describes a 315 ms observation window starting after a failure is detected. Sample numbers show the recorded order. The source does not specify calibrated units. These examples describe recorded events and cannot establish advance warning or a general failure rate.</p>
+      </div>
+      <div>
+        <h3>Data and attribution</h3>
+        <p>L. Lopes and L. Camarinha-Matos (1998), <a href="https://doi.org/10.24432/C5M89N">Robot Execution Failures</a>, UCI Machine Learning Repository. Distributed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the <a href="https://archive.ics.uci.edu/ml/machine-learning-databases/robotfailure-mld/robotfailure.data.html">record layout and classes</a>.</p>
+        <p>All five files were repacked losslessly. Each ID uses the task file and the record’s position starting at 1. This analysis adds the matching counts, derived magnitudes and interactive views. The paired CSV preserves the original labels and raw readings.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Signal lab by Reda Ould Oulhadj</span><span>Built with OpenAI Codex</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

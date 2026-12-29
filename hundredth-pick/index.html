@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 100th Pick • Reda’s 2027 vision board</title>
+<meta name="description" content="A train, a notebook, a hill and a single orange. Open four wishes for 2027 on a robotics engineer’s illustrated wall, or make a poster of your own.">
+<meta name="theme-color" content="#082d54">
+<link rel="icon" href="orange.svg">
+<meta property="og:image" content="https://redafrix.github.io/robotics-sketchbook/hundredth-pick/cover.jpg">
+<meta property="og:title" content="The 100th Pick • A 2027 vision board">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="summer.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="board.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+</svg>
+<header>
+ <a href="./" class="signature" aria-label="Reda Ould Oulhadj, home"><img src="orange.svg" width="32" height="32" alt="">Reda Ould Oulhadj</a>
+ <nav aria-label="Poster tools">
+ <button id="remix"><svg><use href="#edit"/></svg><span>Make your own</span></button>
+ <button id="download"><svg><use href="#dl"/></svg>Save<span class="wide"> poster</span></button>
+ </nav>
+</header>
+<main>
+<section id="poster" aria-label="Interactive landscape of four wishes">
+ <img id="scene" width="1536" height="1024" alt="An illustrated robot picks an orange above Clermont-Ferrand. A train crosses a viaduct below the Puy de Dôme, behind a workbench with an open sketchbook." src="summer.webp" fetchpriority="high">
+ <div class="lettering">
+ <p id="edition">My 2027 vision board</p>
+ <h1>The 100th<br>Pick</h1>
+ <button id="explore" class="start">Explore the four wishes <svg><use href="#next"/></svg></button>
+ </div>
+ <div id="pins"></div>
+</section>
+<nav id="trail" aria-label="Open a wish"></nav>
+<p class="intro">The first orange would make a good demo. What I want to see in 2027 is the hundredth gentle pick, after the light has changed and someone has moved the crate.</p>
+<footer><span>Reda Ould Oulhadj · An imagined 2027 in Auvergne</span><button id="about">Behind the picture</button></footer>
+</main>
+<dialog id="story" aria-labelledby="wishTitle">
+ <div class="crop" aria-hidden="true"></div>
+ <form method="dialog" class="corner"><button aria-label="Close wish"><svg><use href="#close"/></svg></button></form>
+ <div class="paper">
+ <p id="where"></p><h2 id="wishTitle"></h2>
+ <p id="narrative"></p>
+ <div class="step"><label><input id="tick" type="checkbox"><span><strong>First step</strong><span id="action"></span></span></label></div>
+ <div class="pager"><span id="position"></span><button id="advance" class="cta">Next wish <svg><use href="#next"/></svg></button></div>
+ </div>
+</dialog>
+<dialog id="editor" aria-labelledby="edTitle">
+ <form method="dialog" class="corner"><button aria-label="Close editor"><svg><use href="#close"/></svg></button></form>
+ <form id="write" class="paper">
+ <h2 id="edTitle">Your own 2027</h2>
+ <p>Give each object a wish. Save a copy of the illustrated poster with your own captions. Your words stay on this device.</p>
+ <div id="lines"></div>
+ <div class="pager"><button type="button" class="link" id="clear">Clear fields</button><button type="submit" class="cta">Preview poster <svg><use href="#next"/></svg></button></div>
+ </form>
+</dialog>
+<dialog id="export" aria-labelledby="expTitle">
+ <form method="dialog" class="corner"><button aria-label="Close preview"><svg><use href="#close"/></svg></button></form>
+ <div class="paper">
+ <h2 id="expTitle">Take it with you</h2>
+ <div class="formats" role="group" aria-label="Poster format">
+ <button aria-pressed="true" id="landscape">Poster</button><button aria-pressed="false" id="portrait">Phone</button>
+ </div>
+ <div id="preview"><canvas width="1536" height="1024" aria-label="Preview of illustrated poster with four wishes" role="img"></canvas></div>
+ <div class="pager"><button id="adjust" class="link">Edit wishes</button><a id="save" class="cta" download="the-100th-pick.jpg"><svg><use href="#dl"/></svg>Download JPG</a></div>
+ </div>
+</dialog>
+<dialog id="notes" aria-labelledby="notesHeading">
+ <form method="dialog" class="corner"><button aria-label="Close notes"><svg><use href="#close"/></svg></button></form>
+ <div class="paper"><h2 id="notesHeading">Why an orange?</h2>
+ <p>A good grasp looks uneventful. On a lab bench, that one second depends on the camera, the light, the fingertips and what the robot does when it’s unsure. An orange makes all of that visible. Too little pressure and it drops. Too much and it bruises.</p>
+ <p>This landscape imagines a year ahead. The orange, train, mountain and notebook are wishes, drawn together in a place I know from studying robotics in Clermont-Ferrand. None of the scenes is a reported experiment.</p>
+ <p>The illustration and website were made with OpenAI’s image generation and Codex. The local checkboxes mark small first steps. No account or data upload is needed.</p>
+ <button class="cta" id="return">Back to the board</button></div>
+</dialog>
+<div id="status" role="status"></div>
+</body></html>

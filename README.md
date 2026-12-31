@@ -19,3 +19,7 @@ A collection of small interactive projects by Reda Ould Oulhadj.
 [Studio Hours](https://redafrix.github.io/robotics-sketchbook/studio-hours/) is a single-file study space. Run a timer, keep today's tasks together, and save ideas for later. The night lab includes optional synthesized ambience and a link to a robotics course playlist.
 
 [GitHub or GitLab for a first code review?](https://redafrix.github.io/robotics-sketchbook/review-room/) compares two free workshop setups. Check what it takes to block a merge, open the sources behind each row, or download the evidence as a CSV. [A second comparison](https://redafrix.github.io/robotics-sketchbook/review-room/pickups.html) tests the same method for a four-person book exchange.
+
+## Workshop
+
+[Scriber](https://redafrix.github.io/robotics-sketchbook/linkage/) traces a four-bar linkage. Move the pen or change its links, compare two curves, and download an SVG at physical scale. The simulation treats the parts as flat and allows overlaps.

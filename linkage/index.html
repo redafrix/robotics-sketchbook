@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c5d6d1">
+  <title>Scriber · Four-bar drawing machine</title>
+  <meta name="description" content="Turn a crank or move the pen. Explore both assemblies of a four-bar linkage, compare pen paths, and download a full-size SVG curve.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="mechanics.js"></script>
+  <script defer src="bench.js"></script>
+  <script defer src="machine.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" width="0" height="0"><defs>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.3 7"/></symbol>
+    <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 1.92c-.79.66-1.6 1.17-1.6 2.58M12 16.4v.1"/></symbol>
+    <symbol id="playIcon" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="eyeIcon" viewBox="0 0 24 24"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="pinIcon" viewBox="0 0 24 24"><path d="M8 4h8m-7 0v5l-4 5h14l-4-5V4m-3 10v7"/></symbol>
+    <symbol id="flipIcon" viewBox="0 0 24 24"><path d="M2 12h20M6 9l5-6 7 6M6 15l5 6 7-6"/></symbol>
+    <symbol id="closeIcon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  </defs></svg>
+  <main>
+    <header>
+      <div class="brand">
+        <h1>Scriber</h1>
+        <p>Four-bar drawing machine</p>
+      </div>
+      <div class="actions">
+        <button id="reset" class="bare" aria-label="Reset to Ribbon" title="Reset to Ribbon"><svg aria-hidden="true"><use href="#resetIcon"/></svg><span>Reset</span></button>
+        <button id="guide" class="bare" aria-label="Open guide" title="Open guide"><svg aria-hidden="true"><use href="#helpIcon"/></svg><span>Guide</span></button>
+        <button id="download" class="solid"><svg aria-hidden="true"><use href="#saveIcon"/></svg>Save SVG</button>
+      </div>
+    </header>
+    <div class="housing">
+      <section class="work" aria-label="Drawing bed">
+        <div class="window">
+          <div class="glass" id="glass">
+            <canvas aria-hidden="true" id="paper"></canvas>
+            <canvas role="img" aria-label="A red crank drives a silver coupler, a dark output link and a brass pen holder." id="parts"></canvas>
+            <div class="grip" id="drive" title="Drag to turn the crank" aria-hidden="true"></div>
+            <div class="grip" id="nib" title="Drag to reposition the pen" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="playback">
+          <button id="play" class="solid" aria-label="Play" title="Play"><svg aria-hidden="true"><use id="playIconUse" href="#playIcon"/></svg><span id="playText">Play</span></button>
+          <div class="angle">
+            <label for="angle">Crank</label>
+            <input id="angle" type="range" min="0" max="360" step=".1" value="132" aria-label="Crank angle in degrees">
+            <span id="angleText">132°</span>
+          </div>
+          <button id="speed" title="Change playback speed" aria-label="Playback speed 1 times">1×</button>
+        </div>
+        <div class="diagnostic" id="diagnostic">
+          <div id="status" role="status"></div>
+          <div class="fixes">
+            <button id="jump" hidden>Reachable angle</button>
+            <button id="repair" hidden>Fit for a full turn</button>
+            <button id="undo" hidden>Undo fit</button>
+          </div>
+        </div>
+        <div class="compare">
+          <button id="lift" aria-pressed="false"><svg aria-hidden="true"><use href="#eyeIcon"/></svg><span>Hide arms</span></button>
+          <button id="pin" aria-pressed="false"><svg aria-hidden="true"><use href="#pinIcon"/></svg><span>Hold trace</span></button>
+          <span id="size" aria-label="Curve size"></span>
+        </div>
+      </section>
+      <section class="adjust" aria-label="Machine settings">
+        <div class="preset">
+          <label for="preset">Setup</label>
+          <select id="preset">
+            <option value="0">Ribbon</option>
+            <option value="1">Wing</option>
+            <option value="2">Bean</option>
+            <option value="3">Split arc</option>
+            <option value="4">Dead end</option>
+            <option value="-1" disabled>Custom</option>
+          </select>
+        </div>
+        <div class="settings">
+          <fieldset id="bars"><legend>Link lengths <span>mm</span></legend></fieldset>
+          <fieldset id="pen"><legend>Pen position <span>mm</span></legend></fieldset>
+        </div>
+        <div class="joint">
+          <div>Assembly <strong id="sideLabel">A</strong></div>
+          <button id="flip" title="Move the coupler to the other circle intersection"><svg aria-hidden="true"><use href="#flipIcon"/></svg>Flip joint</button>
+        </div>
+      </section>
+    </div>
+    <div class="foot">
+      <p>Full-size SVG drawings include the blue curve and a 4 mm margin.</p>
+      <p>Reda Ould Oulhadj</p>
+    </div>
+    <noscript>Turn on JavaScript to use the drawing machine.</noscript>
+  </main>
+  <dialog id="manual" aria-labelledby="guideTitle">
+    <div class="guide-head"><h2 id="guideTitle">Using Scriber</h2><button class="bare" id="close" aria-label="Close guide"><svg aria-hidden="true"><use href="#closeIcon"/></svg></button></div>
+    <p>Try <b>Ribbon</b>. Hold its trace, then move the blue pen toward the silver bar. See where the crossing shifts? The links are unchanged. Only the pen moved.</p>
+    <h3>Turn the linkage</h3>
+    <p>The base is the fixed distance between the two mounts. The red crank carries one end of the silver coupler. The other end must also lie on a circle around the right mount, at the end of the dark output link. <b>Flip joint</b> picks the other circle intersection.</p>
+    <p>Drag the dial or use the Crank slider. Zero points right, and angles increase counterclockwise. Play follows the current arc and reverses at its limits. On a keyboard, use arrow keys on a slider or type a length and press Enter.</p>
+    <h3>Place the pen</h3>
+    <p><b>Along</b> measures from the moving crank pin toward the output pin. <b>Across</b> moves the pen perpendicular to that line. A positive offset is to the left when looking along the coupler. Negative values go the other way.</p>
+    <h3>See why it stops</h3>
+    <p>In <b>Split arc</b>, both pins can meet only over parts of a turn. A red gap means the links cannot meet. Try <b>Dead end</b> to see a linkage that cannot close at any angle. The fit button chooses the nearest whole-millimetre coupler and output lengths with at least 1 mm clearance at both limits. If the base equals the crank it adds 1 mm to the base first.</p>
+    <h3>Make a drawing</h3>
+    <p>The dashed orange line is your held reference. Save SVG exports the blue curve alone, in millimetres, with a 4 mm margin. Unreachable intervals stay open. The drawing automatically fits the screen.</p>
+    <p class="note">An ideal flat linkage with freely overlapping parts. The drawing tests motion only. It leaves out thickness, collisions, friction and structural loads.</p>
+  </dialog>
+</body>
+</html>

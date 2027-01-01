@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf6">
+  <title>Selvedge — A four-shaft weaving studio</title>
+  <meta name="description" content="Draw a four-shaft weaving draft, dye the yarns and trace individual crossings. Take a printable loom sheet and a woven swatch with you.">
+  <link rel="icon" href="shuttle.svg">
+  <link rel="preload" href="fonts/EBGaramond12-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="draft.js"></script>
+  <script defer src="cloth.js"></script>
+  <script defer src="sheet.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <h1><img src="shuttle.svg" width="38" height="38" alt="">Selvedge</h1>
+    <p>A four-shaft weaving studio</p>
+    <button id="guide" class="link">How to weave</button>
+    <button id="storage" class="primary">
+     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+     Save <span>&amp; open</span>
+    </button>
+  </header>
+  <main>
+    <section id="worktop" class="table" aria-label="Woven cloth">
+      <div class="tablebar">
+        <div class="views" role="group" aria-label="Swatch scale">
+          <button type="button" aria-pressed="true" id="whole">Full cloth</button>
+          <button type="button" aria-pressed="false" id="repeat">One repeat</button>
+        </div>
+        <span id="dimensions">40 ends × 40 picks</span>
+      </div>
+      <div class="board">
+        <div id="square">
+          <button class="swatch" id="inspect" aria-label="Inspect the cloth. Select a crossing or use the arrow keys to trace individual threads." aria-describedby="reason">
+            <img id="first" src="initial.webp" alt="" width="1080" height="1080">
+            <canvas id="sample" width="1080" height="1080" aria-hidden="true"></canvas>
+            <span id="pin" hidden></span>
+          </button>
+        </div>
+      </div>
+      <div class="examine">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+        <p id="reason" aria-live="polite">Touch the cloth to see which yarn sits on top.</p>
+        <button id="release" class="icon" aria-label="Clear crossing" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="editor" aria-label="Edit your draft">
+      <div class="folio">
+        <div class="topline">
+          <label class="picker large">
+            <span id="patternName">Diamonds</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            <select id="pattern" aria-label="Weave pattern"></select>
+          </label>
+          <button type="button" disabled id="undo" aria-label="Undo" title="Undo" class="icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-2M9 4 4 9l5 5"/></svg>
+          </button>
+          <button type="button" disabled id="redo" aria-label="Redo" title="Redo" class="icon">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 9H10a6 6 0 0 0 0 12h2M15 4l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="draft">
+          <div class="titles"><span>Threading</span><span>Tie-up</span></div>
+          <div class="draft-grid" id="matrix" role="group" aria-label="Interactive draft. Use arrow keys within each part of the grid. Press Space to change a square."></div>
+          <div class="titles"><span>Cloth</span><span>Treadling</span></div>
+        </div>
+        <div class="tips">
+          <p id="traceNote" hidden></p>
+          <p id="tip">Move a number or toggle a tie-up square. Tap a narrow colour strip to change one yarn.</p>
+          <p id="report" role="status"></p>
+        </div>
+        <div class="colours">
+          <div class="dyeline">
+            <h2>Yarns</h2>
+            <label class="picker">
+              <span id="colourName">Pomegranate</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              <select id="colour" aria-label="Yarn palette"></select>
+            </label>
+          </div>
+          <div class="spools" id="spools"></div>
+          <button id="viewCloth" class="link">See the cloth</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <noscript>Turn on JavaScript to edit individual yarns and view the draft.</noscript>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <form method="dialog"><button class="icon close" aria-label="Close guide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <h2 id="helpTitle">Read your cloth</h2>
+    <p>Each little square where two threads meet is a choice. Which thread goes over the other?</p>
+    <ol>
+      <li><b>Threading.</b> Each vertical yarn is a warp end. The number in its column assigns it to a shaft. Try moving a number to a different row.</li>
+      <li><b>Tie-up.</b> A marked square links one shaft to a foot pedal, called a treadle. Shafts run from 1 at the bottom to 4 at the top. Treadles run left to right.</li>
+      <li><b>Treadling.</b> Read each row from the top. Press the numbered treadle to lift its shafts, then send one horizontal weft yarn, or pick, across.</li>
+      <li><b>Cloth.</b> A lifted warp goes over the weft. Select any crossing to trace it back through all three parts of the draft.</li>
+    </ol>
+    <p><b>Try this.</b> Choose Plain weave, then turn off the marked square at shaft 1, treadle 1. Find the longer floats, where a yarn passes several threads without changing sides. Use Undo to compare.</p>
+    <p>Each coloured strip cycles through the four spools. Tap a spool to mix your own dye. The full cloth repeats the same eight ends and eight picks five times in each direction.</p>
+    <p class="footnote">This is a rising-shed diagram and a simulated cloth. Test a sample before committing yarn. The loose thread check catches unbound ends and picks, but cannot predict drape, shrinkage or how separate layers will behave.</p>
+  </dialog>
+  <dialog id="files" aria-labelledby="filesTitle">
+    <form method="dialog"><button class="icon close" aria-label="Close files"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+    <h2 id="filesTitle">Keep your work</h2>
+    <p>The editor keeps changes in this tab. Save a draft before leaving if you want to work on it again.</p>
+    <div class="options">
+      <button id="png"><strong>Save the swatch</strong><span>PNG of the current view with a transparent background</span></button>
+      <button id="svg"><strong>Save the loom sheet</strong><span>Printable A4 SVG with draft, yarn order and lift plan</span></button>
+      <button id="json"><strong>Save an editable draft</strong><span>JSON you can open again in Selvedge</span></button>
+      <button id="load"><strong>Open a saved draft</strong><span>Choose a Selvedge JSON file on this device</span></button>
+      <input id="local" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p role="status" id="fileStatus"></p>
+  </dialog>
+</body>
+</html>

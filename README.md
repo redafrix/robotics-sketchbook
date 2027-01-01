@@ -23,3 +23,7 @@ A collection of small interactive projects by Reda Ould Oulhadj.
 ## Workshop
 
 [Scriber](https://redafrix.github.io/robotics-sketchbook/linkage/) traces a four-bar linkage. Move the pen or change its links, compare two curves, and download an SVG at physical scale. The simulation treats the parts as flat and allows overlaps.
+
+[Slip](https://redafrix.github.io/robotics-sketchbook/overprint/) separates a local image into two printable stencils. Try sliding the blue ink away from the fish’s eye. The marks stay fixed while the artwork moves.
+
+[Selvedge](https://redafrix.github.io/robotics-sketchbook/selvedge/) lets you inspect a single crossing in a swatch, then change which shafts lift. Keep a draft, an image of the cloth or a printable loom sheet.

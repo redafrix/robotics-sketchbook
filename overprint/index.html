@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5bfaf">
+  <meta name="description" content="Pull two color plates from an image, try a halftone screen and slip one ink sideways. Save a full proof or the black stencils. Everything stays on your device.">
+  <title>Slip • A two-ink print workshop</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="press.css">
+  <script defer src="press.js"></script>
+  <script defer src="plates.js"></script>
+  <script defer src="block.js"></script>
+  <script defer src="workshop.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><h1>Slip</h1><p>A two-ink<br>print workshop</p></div>
+    <button id="guide" class="under">Print guide</button>
+  </header>
+  <main class="bench" id="bench">
+    <div class="bar">
+      <div class="views" role="group" aria-label="View a proof or a black stencil">
+        <button data-view="proof" aria-pressed="true"><span class="spot both" aria-hidden="true"></span>Proof</button>
+        <button data-view="A" aria-pressed="false"><span class="spot" aria-hidden="true"></span>Plate A</button>
+        <button data-view="B" aria-pressed="false"><span class="spot" aria-hidden="true"></span>Plate B</button>
+      </div>
+      <button id="save" class="solid" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span id="save-text">Save proof</span>
+      </button>
+    </div>
+    <div class="press">
+      <canvas tabindex="0" id="art" width="1800" height="1350" role="img" aria-label="Mackerel leaping above waves in front of a red sun." aria-describedby="hint">A proof with two movable inks. Use the horizontal and vertical controls to move ink B.</canvas>
+      <p class="splash" id="wait" role="status">Pulling the first proof…</p>
+    </div>
+    <div class="caption">
+      <p id="hint">Drag the print to move ink B.</p>
+      <span id="size">1,800 × 1,350 px</span>
+    </div>
+    <div class="drop" hidden>Drop a PNG, JPEG or WebP here</div>
+  </main>
+  <aside aria-label="Print settings">
+    <section class="source">
+      <div class="row">
+        <div class="file">
+          <strong id="filename" dir="auto">Mackerel</strong>
+          <span id="reference">Digital woodcut study</span>
+          <button type="button" class="under" id="fish" hidden>Bring back the fish</button>
+        </div>
+        <input type="file" id="upload" accept="image/png,image/jpeg,image/webp" hidden>
+        <button id="open" class="bordered">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h7l2 3h9v12H3zM12 17v-6m-3 3 3-3 3 3"/></svg>
+          Open image
+        </button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <section class="colors">
+      <div class="row">
+        <h2>Inks</h2>
+        <button class="under" id="swap">Swap inks</button>
+      </div>
+      <div class="wells">
+        <label class="well"><span class="sample"><input type="color" id="a" value="#ef4826" aria-label="Ink A color"></span><span>A <output for="a" id="ah">#ef4826</output></span></label>
+        <label class="well"><span class="sample"><input type="color" id="b" value="#164497" aria-label="Ink B color"></span><span>B <output for="b" id="bh">#164497</output></span></label>
+      </div>
+      <div class="row sets" role="group" aria-label="Ink pairs">
+        <button data-inks="#ef4826,#164497" aria-pressed="true">Harbour</button>
+        <button data-inks="#ed3f91,#175245" aria-pressed="false">Guava</button>
+        <button data-inks="#ff9310,#315052" aria-pressed="false">Ochre</button>
+        <button data-inks="#abbb04,#583ba4" aria-pressed="false">Iris</button>
+      </div>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Halftone</h2>
+        <div role="group" aria-label="Screen shape" class="shapes">
+          <button data-screen="dot" aria-pressed="true">Dots</button>
+          <button data-screen="line" aria-pressed="false">Lines</button>
+        </div>
+      </div>
+      <div class="adjust">
+        <label for="pitch">Spacing</label><input id="pitch" type="range" min="5" max="40" value="14"><output id="pitch-o" for="pitch">14 px</output>
+        <label for="gain">Ink gain</label><input id="gain" type="range" min="-24" max="24" value="0"><output id="gain-o" for="gain">0%</output>
+      </div>
+    </section>
+    <section>
+      <div class="row">
+        <h2>Shift plate B</h2>
+        <button class="under" id="align">Align both</button>
+      </div>
+      <div class="adjust">
+        <label for="dx">Across</label><input id="dx" type="range" min="-40" max="40" value="7"><output id="dx-o" for="dx">+7 px</output>
+        <label for="dy">Down</label><input id="dy" type="range" min="-40" max="40" value="-4"><output id="dy-o" for="dy">−4 px</output>
+      </div>
+      <label class="marks"><input id="marks" type="checkbox" checked> Add registration marks</label>
+    </section>
+    <div class="footer">
+      <button id="zip" class="bordered" disabled>Save both plates (.zip)</button>
+      <button id="reset" class="under">Reset settings</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Images stay on your device.</p>
+  </aside>
+  <dialog id="instructions" aria-labelledby="guide-title">
+    <form method="dialog">
+      <div class="row"><h2 id="guide-title">Pull a two-ink print</h2><button class="bordered">Close</button></div>
+      <p>Start with the mackerel, or open a JPEG, PNG or WebP up to 20 MB. Slip fits your entire image to a landscape, square or portrait sheet. It runs locally.</p>
+      <h3>Separate the colors</h3>
+      <p>Warm reds go to A, cool blues to B. Neutral shadows use both. Transparent areas show paper. The fish has its own digital separations. Pick a pair or click an ink sample to mix your own. The proof multiplies the colors on warm paper. Real ink and paper will vary.</p>
+      <h3>Look at the midtones</h3>
+      <p>The screens run at 15° and 45°. Spacing changes the repeat in output pixels. Ink gain adds or removes coverage in the midtones, leaving solid black and white alone. A gain of +10% takes a 50% tone to 60%.</p>
+      <h3>Find your offset</h3>
+      <p>Drag on the proof or use the arrow keys with the print focused. Hold Shift to step by five pixels. The two sliders do the same job. Align both to start at zero.</p>
+      <h3>Take it to the press</h3>
+      <p>Save the proof as a color PNG or use the ZIP for two black stencils. Black means ink. The files include the offset on B. Registration marks stay fixed, so line them up and print both files at the same scale. Check the physical size and screen frequency with your printer first.</p>
+    </form>
+  </dialog>
+  <noscript>Turn on JavaScript to preview the print and separate the inks.</noscript>
+</body>
+</html>

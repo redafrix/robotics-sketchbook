@@ -27,3 +27,9 @@ A collection of small interactive projects by Reda Ould Oulhadj.
 [Slip](https://redafrix.github.io/robotics-sketchbook/overprint/) separates a local image into two printable stencils. Try sliding the blue ink away from the fish’s eye. The marks stay fixed while the artwork moves.
 
 [Selvedge](https://redafrix.github.io/robotics-sketchbook/selvedge/) lets you inspect a single crossing in a swatch, then change which shafts lift. Keep a draft, an image of the cloth or a printable loom sheet.
+
+[Plum Quay](https://redafrix.github.io/robotics-sketchbook/siding/) is a shunting puzzle set at a little ferry port. Each of the eight deliveries has a shortest route. Ask for the next move from wherever you are.
+
+[Foldline](https://redafrix.github.io/robotics-sketchbook/foldline/) wraps a gift in an illustrated folding carton. Try all six orientations, look through the back or print a PDF pattern. Start with a paper test to allow for material thickness.
+
+[Cyanometer](https://redafrix.github.io/robotics-sketchbook/cyanometer/) turns a line across an illustration or photo into a colour study. The exported PNG marks the line. The accompanying CSV retains coordinates from the full-size image.

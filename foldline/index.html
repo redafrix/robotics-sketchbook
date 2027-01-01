@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9d8d0">
+  <meta name="description" content="Make a little reverse-tuck gift carton in your browser. Measure the item, add room on each side and print a full-size PDF or SVG.">
+  <title>Foldline | A gift carton made to measure</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="carton.js"></script>
+  <script defer src="letters.js"></script>
+  <script defer src="drawing.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="table.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="mark.svg" width="37" height="37" alt=""><h1>Foldline</h1><p>A gift carton made to measure</p></div>
+    <div class="tools">
+      <button id="reset" class="link">Reset</button>
+      <button id="help" class="outline">How to fold</button>
+    </div>
+  </header>
+  <main>
+    <div class="stage">
+      <section class="view" aria-label="Interactive carton">
+        <div class="render">
+          <canvas id="model" role="img" aria-label="A plum carton with an illustrated fig and the name Figue." aria-describedby="gesture" tabindex="0" width="840" height="700">A reverse-tuck carton with four walls and two opposite lids.</canvas>
+          <div class="hint" id="gesture">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M9 10 5 6 1 10M5 6c-4 9 15 11 19 5 3-5-7-8-13-6"/></svg>
+            <span>Drag to turn</span>
+          </div>
+          <button id="flip" class="link">See back</button>
+          <p id="drawing" role="status">Folding the carton…</p>
+        </div>
+        <div class="fold-control" role="group" aria-label="Fold the carton">
+          <button id="flatten">Flat</button>
+          <input type="range" min="0" max="100" step="1" value="100" id="fold" aria-label="Fold amount">
+          <button id="wrap">Closed</button>
+        </div>
+        <p id="stage-note">Both tabs tucked inside</p>
+      </section>
+      <section class="proof" aria-label="Print preview">
+        <button id="enlarge" title="Inspect print preview" aria-label="Inspect print preview">
+          <img alt="The flat carton with cut lines, creases, a glue flap and a 10 millimetre reference bar." id="sheet">
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M10 6.5v7M6.5 10h7"/></svg> Inspect
+          </span>
+        </button>
+        <div class="paper-info">
+          <p id="bounds">Flat net</p>
+          <p class="key"><i></i> Cut <i></i> Fold</p>
+        </div>
+      </section>
+    </div>
+    <div class="rail">
+      <section class="item" aria-labelledby="item-label">
+        <div class="row"><h2 id="item-label">Measure your item</h2><span>mm</span></div>
+        <div class="measure">
+          <label>Width<input name="width" id="width" value="42" type="number" step=".1" min="15" max="160" required inputmode="decimal"></label>
+          <label>Depth<input name="depth" id="depth" value="22" type="number" step=".1" min="10" max="110" required inputmode="decimal"></label>
+          <label>Height<input name="height" id="height" value="62" type="number" step=".1" min="18" max="200" required inputmode="decimal"></label>
+          <label>Side gap<input name="gap" id="gap" value="1.5" type="number" step=".1" min="0" max="10" required inputmode="decimal" aria-describedby="gap-note"></label>
+        </div>
+        <p id="gap-note">The gap adds room on every face.</p>
+        <p class="result" id="size">Carton 45 × 25 × 65 mm</p>
+      </section>
+      <section class="design" aria-labelledby="design-label">
+        <div class="row"><h2 id="design-label">Dress the box</h2><span id="finish-name">Plum</span></div>
+        <div class="swatches" role="group" aria-label="Print colors">
+          <button data-finish="fig" title="Plum" aria-label="Plum" aria-pressed="true"><span></span></button>
+          <button data-finish="dawn" title="Blush" aria-label="Blush" aria-pressed="false"><span></span></button>
+          <button data-finish="pine" title="Pine" aria-label="Pine" aria-pressed="false"><span></span></button>
+          <button data-finish="plain" title="Plain paper" aria-label="Plain paper" aria-pressed="false"><span></span></button>
+        </div>
+        <label class="label-text"><span>Front label</span><input id="title" type="text" maxlength="18" value="Figue" autocomplete="off" spellcheck="false"></label>
+      </section>
+      <section class="paper" aria-labelledby="sheet-label">
+        <div class="row">
+          <h2 id="sheet-label">Print at 100%</h2>
+          <select id="paper" aria-label="Paper size">
+            <option value="A5">A5</option><option value="A4" selected>A4</option>
+            <option value="Letter">US Letter</option><option value="A3">A3</option>
+          </select>
+        </div>
+        <p id="fit" role="status">Checking the page…</p>
+        <button id="suggest" class="link" hidden>Try another sheet</button>
+        <div class="actions">
+          <button id="pdf" class="filled" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Save PDF</button>
+          <button id="svg" class="outline" disabled>Save SVG</button>
+        </div>
+      </section>
+    </div>
+    <div class="foot">
+      <p>Start with a paper test. These are nominal fold dimensions, before allowing for material thickness.</p>
+      <p>Made locally in your browser.</p>
+    </div>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <div class="row"><h2 id="guide-title">From sheet to box</h2><button class="outline">Close</button></div>
+      <p>A reverse-tuck carton has one lid attached to the front and one to the back. The two tabs slip inside opposite walls. Use the fold slider to see the hinges in motion.</p>
+      <h3>Measure all three sides</h3>
+      <p>Measure the widest part of the item in millimetres. A gap of 1.5 mm on each face adds 3 mm to each dimension. The example item is 42 × 22 × 62 mm. The resulting carton is 45 × 25 × 65 mm.</p>
+      <p>Foldline uses ideal hinges. Paper thickness, the glue seam and the folded tabs take up real space. Add clearance and check a paper sample before using special stock.</p>
+      <h3>Print without scaling</h3>
+      <p>Choose the same paper in your print dialog and use actual size or 100%. Turn off “Fit to page”. Measure the reference bar between the two vertical ticks. It should be 10 mm. The layout leaves at least 6 mm around the net. Check your printer's own margins.</p>
+      <h3>Cut and crease</h3>
+      <p>Cut the solid outline, including the shallow thumb notches. Leave the hatched glue area attached. Crease the dashed lines with a blunt edge. Write your note on the back panel before folding.</p>
+      <h3>Join the seam</h3>
+      <p>Keep the design on the outside. Fold the four walls into a tube and glue the hatched face beneath the free side panel. Let the seam set. Fold the two short side flaps in first, bring the larger lid over them and tuck the rounded tab behind the opposite wall. Fill the box and close the other end the same way.</p>
+    </form>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <form method="dialog">
+      <div class="row"><h2 id="detail-title">Inspect the net</h2><button class="outline">Close</button></div>
+      <div id="net-detail"><img id="detail-img" alt="Close view of the stencil and two opposing tuck tabs."></div>
+      <div class="row"><p id="net-size"></p><p class="key"><i></i> Cut <i></i> Fold</p></div>
+      <p>This enlarged view is for inspection. Use the PDF or SVG to print at actual size.</p>
+    </form>
+  </dialog>
+  <noscript>Turn on JavaScript to fold and export your carton.</noscript>
+</body>
+</html>

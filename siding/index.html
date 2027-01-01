@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plum Quay · A miniature railway puzzle</title>
+  <meta name="theme-color" content="#183c34">
+  <meta name="description" content="A miniature railway and eight little deliveries. Change the points, shunt the wagons and get the cargo to the ferry in order.">
+  <link rel="icon" href="a.png">
+  <link rel="preload" as="image" href="harbor.webp">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/LobsterTwo-BoldItalic.woff2">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="yard.js"></script>
+  <script defer src="rails.js"></script>
+  <script defer src="stock.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Plum Quay</h1>
+      <label class="picker" title="Choose one of eight deliveries">
+        <span id="jobName">1. Early boat</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <select id="job" aria-label="Choose a delivery"></select>
+      </label>
+      <button id="how" aria-label="How to play" title="Instructions and demonstration">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.1 2.8c-1.1.4-1.1 1-1.1 2.2M12 17v.1"/></svg>
+        <span>How to play</span>
+      </button>
+      <section class="ticket" aria-label="Ferry order">
+        <h2>At the ferry<span>Left to right</span></h2>
+        <ol id="goal" aria-label="Order the wagons from left to right"></ol>
+      </section>
+    </header>
+    <section class="frame" aria-label="Railway yard">
+      <div id="playfield">
+        <img id="land" src="harbor.webp" alt="" width="2560" height="1440" draggable="false">
+        <canvas id="railway" width="1920" height="1080" role="img" aria-label="The locomotive can reach three tracks. Choose a siding below to change the points."></canvas>
+        <div id="markers" aria-hidden="true">
+          <button type="button" class="sign" tabindex="-1" data-road="0"><b>A</b><span> Orchard</span></button>
+          <button type="button" class="sign" tabindex="-1" data-road="1"><b>B</b><span> Mill</span></button>
+          <button type="button" class="sign" tabindex="-1" data-road="2"><b>C</b><span> Ferry</span></button>
+        </div>
+        <div class="celebrate" id="complete" hidden>
+          <p>Ready to sail!</p>
+          <div id="result"></div>
+          <button type="button" id="next">Next delivery</button>
+        </div>
+        <div id="lesson" hidden>
+          <span id="narration" role="status"></span>
+          <button type="button" id="stop">End demo</button>
+        </div>
+      </div>
+    </section>
+    <section class="operations" aria-label="Move wagons">
+      <div class="rack">
+        <div id="roads" role="group" aria-label="Choose a siding">
+          <button type="button" class="road" data-road="0"><span><b>A</b> Orchard</span><small></small></button>
+          <button type="button" class="road" data-road="1"><span><b>B</b> Mill</span><small></small></button>
+          <button type="button" class="road" data-road="2"><span><b>C</b> Ferry</span><small></small></button>
+        </div>
+        <div id="transfers" role="group" aria-label="Pull onto the engine or push into the selected siding">
+          <button data-dir="pull" data-k="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Pull 1</button>
+          <button data-dir="pull" data-k="2">Pull 2</button>
+          <button data-dir="push" data-k="1">Push 1</button>
+          <button data-dir="push" data-k="2">Push 2 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+        </div>
+      </div>
+      <div class="explain">
+        <p id="status" role="status"></p>
+        <button id="playHint" type="button" hidden>Play this move</button>
+      </div>
+      <div class="tools">
+        <p><span id="count">0 moves</span><span id="par">Best possible 2</span></p>
+        <button id="hint" type="button" title="Show the next move on a shortest route (H)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9H9ZM10 21h4"/></svg> Hint
+        </button>
+        <button id="undo" type="button" title="Take back the last move (Z)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12h-2M9 4 4 9l5 5"/></svg> Undo
+        </button>
+        <button id="reset" type="button" title="Restart the current delivery (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 2 8"/></svg> Reset
+        </button>
+      </div>
+    </section>
+  </main>
+  <noscript>Turn on JavaScript to play the railway puzzle.</noscript>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog"><button class="close" aria-label="Close instructions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
+    <h2 id="guideTitle">Your first delivery</h2>
+    <p>Leave the three requested wagons on the Ferry track in the order shown, from left to right. Bring the engine back empty.</p>
+    <button id="watch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg> Watch the first delivery</button>
+    <p>Choose <b>Orchard, Mill or Ferry</b> to set the switches. The dashed yellow line shows your route.</p>
+    <p><b>Pull</b> one or two wagons from the left end of a siding. They travel back with the engine. It has room for two wagons.</p>
+    <p><b>Push</b> wagons onto the left end of the selected siding. The wagon farthest from the engine comes off first. Each siding holds three wagons.</p>
+    <p>Two wagons moved together stay in the same order. Only pulls and pushes count as moves. Switch tracks whenever the train is parked.</p>
+    <p class="keys">Use <b>A B C</b> to select a track, <b>1 2</b> to pull, <b>3 4</b> to push one or two. <b>H</b> gives a hint, <b>Z</b> undoes a move and <b>R</b> resets the delivery.</p>
+  </dialog>
+</body>
+</html>

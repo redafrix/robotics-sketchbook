@@ -76,3 +76,11 @@ test('Every illustration and project has a working local or public destination',
     else assert.ok(['redafrix.github.io','github.com'].includes(new URL(url).hostname));
   }
 });
+test('Every gallery entry has a distinct link, subject and readable description', () => {
+  assert.equal(new Set(projects.map(p=>p.url)).size,projects.length);
+  assert.equal(new Set(projects.map(p=>p.title)).size,projects.length);
+  for(const p of projects) {
+    assert.ok(p.category && p.text.length>35);
+    assert.ok(!p.url.includes('..') && !p.image.includes('..'));
+  }
+});

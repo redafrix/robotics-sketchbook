@@ -188,10 +188,26 @@
       </div>
     </section>
     <section class="work wrap" id="projects" aria-labelledby="work-title">
-      <h2 id="work-title">More projects</h2>
+      <h2 id="work-title">On the workbench</h2>
+      <div id="browse" hidden>
+        <div class="select-row">
+          <div id="topics" role="group" aria-label="Subject"></div>
+          <label class="find"><span class="vh">Search projects</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg>
+            <input id="query" type="search" placeholder="Find a project" autocomplete="off" aria-controls="shelf">
+          </label>
+        </div>
+        <div class="result-line"><span id="results" role="status"></span><button hidden id="clear" type="button">Clear filters</button></div>
+      </div>
       <ul class="shelf" id="shelf"></ul>
       <noscript>
         <ul class="fallback">
+          <li><a href="./siding/">Plum Quay</a></li>
+          <li><a href="./linkage/">Scriber</a></li>
+          <li><a href="./overprint/">Slip</a></li>
+          <li><a href="./selvedge/">Selvedge</a></li>
+          <li><a href="./foldline/">Foldline</a></li>
+          <li><a href="./cyanometer/">Cyanometer</a></li>
           <li><a href="./fieldnotes/">I study why robots miss</a></li>
           <li><a href="./2026/">A year in motion</a></li>
           <li><a href="https://github.com/redafrix/robot-run-triage">Robot Run Triage</a></li>

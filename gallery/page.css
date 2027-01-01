@@ -327,3 +327,22 @@ footer { background: var(--sky); padding-block: clamp(45px, 4.25vw, 76px) }
   .draw, #answers, nav, .end a { display: none }
   .shelf li, .instrument { break-inside: avoid }
 }
+/* Workbench index */
+.select-row, #topics, .find, .result-line {display:flex;align-items:center}
+.select-row {justify-content:space-between;gap:1.2rem;flex-wrap:wrap;border-bottom:1px solid #bacbd5;padding-bottom:1rem}
+#topics {flex-wrap:wrap;gap:0 clamp(1.05rem,2.4vw,2.4rem)}
+#topics button {min-height:44px;font-size:1.05rem;font-weight:595;color:var(--muted);border-bottom:3px solid transparent;padding:4px 0 1px}
+#topics [aria-pressed="true"],#topics button:hover {color:var(--blue);border-color:currentColor}
+.find {flex:0 1 17rem;gap:.6rem;border:1px solid #99b1c2;border-radius:4px;padding-inline:.75rem;min-height:46px;color:var(--ink)}
+.find input {width:100%;min-width:0;background:transparent;outline:none;border:none;color:inherit;font:inherit;font-size:1.1rem;line-height:2.4rem}
+.find input::placeholder {color:var(--muted)}
+.find:focus-within {outline:3px solid #6b298b;outline-offset:3px}
+.result-line {min-height:3.75rem;color:var(--muted);gap:1.5rem;line-height:1.25}
+.result-line button {min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap;font-weight:620;font-size:.96rem}
+.shelf .cover {border-radius:3px}
+@media (max-width:39rem) {
+  .find {flex:1 1 100%}
+  .select-row {gap:.6rem}
+}
+@media (forced-colors:active) {#topics [aria-pressed=true] {outline:2px solid Highlight} }
+@media print {#browse {display:none}}

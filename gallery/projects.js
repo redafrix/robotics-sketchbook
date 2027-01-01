@@ -1,9 +1,5 @@
-/*
- * The first two covers get a full spread together on large screens.
- * To add a project, append another entry and a matching fallback link in index.html.
- * Covers are the original 3:2 designs, with no cropped titles.
- */
-const projects = [
+/* The two featured pieces lead the first spread. */
+const archive = [
   {
     title: "I study why robots miss",
     url: "./fieldnotes/",
@@ -62,11 +58,59 @@ const projects = [
   }
 ];
 
+/* Workshop index */
+const workshop = [
+  {
+    "title": "Plum Quay",
+    "url": "./siding/",
+    "image": "./gallery/works/siding.webp",
+    "category": "Games",
+    "text": "Get the apples, plums and milk to the pier in order. The little engine can haul only two wagons at a time."
+  },
+  {
+    "title": "Scriber",
+    "url": "./linkage/",
+    "image": "./gallery/works/linkage.webp",
+    "category": "Machines",
+    "text": "Catch a four-bar linkage halfway through a turn. Move the pen and compare the two curves at their actual size."
+  },
+  {
+    "title": "Slip",
+    "url": "./overprint/",
+    "image": "./gallery/works/overprint.webp",
+    "category": "Print & craft",
+    "text": "Separate a mackerel into two inks. Nudge the blue plate until a red crescent appears around its eye, then take both stencils to the press."
+  },
+  {
+    "title": "Selvedge",
+    "url": "./selvedge/",
+    "image": "./gallery/works/selvedge.webp",
+    "category": "Print & craft",
+    "text": "Pick a single thread in the cloth and follow it back to the pedal that lifted it. Change one tie and see which crossings move."
+  },
+  {
+    "title": "Foldline",
+    "url": "./foldline/",
+    "image": "./gallery/works/foldline.webp",
+    "category": "Print & craft",
+    "text": "Type in the size of a gift and see how it folds up. Turn it on its end to save paper, or print the pattern at full size."
+  },
+  {
+    "title": "Cyanometer",
+    "url": "./cyanometer/",
+    "image": "./gallery/works/cyanometer.webp",
+    "category": "Tools",
+    "text": "Draw a line from the morning sky to its reflection. Keep the palette as a print, a table of samples or a CSS file."
+  }
+];
+/* End workshop index */
+const topics = ["Machines", "Machines", "Machines", "Data", "Data", "Print & craft", "Tools", "Tools", "Data"];
+const projects = workshop.concat(archive.map((p,i) => ({...p,category:topics[i]})));
 if (typeof document !== "undefined") {
   const shelf = document.getElementById("shelf");
   for (const project of projects) {
     const item = document.createElement("li");
-    if (project.lead) item.className = "lead";
+
     const link = document.createElement("a");
     link.href = project.url;
     const cover = document.createElement("div");
@@ -87,5 +131,50 @@ if (typeof document !== "undefined") {
     item.append(link);
     shelf.append(item);
   }
+  const categories = document.getElementById('topics');
+  const input = document.getElementById('query');
+  const info = document.getElementById('results');
+  const reset = document.getElementById('clear');
+  const nodes = [...shelf.children];
+  const names = ['All', ...new Set(projects.map(p=>p.category))];
+  const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  let selected = 'All';
+  function draw() {
+    const words = normalize(input.value).trim().split(/\s+/);
+    const visible = [];
+    for(const [i,p] of projects.entries()){
+      const match = selected==='All' || selected===p.category;
+      const tags = normalize([p.title,p.text,p.category].join(' '));
+      const keep = match && words.every(w=>tags.includes(w));
+      nodes[i].hidden = !keep;
+      nodes[i].classList.remove('lead');
+      if(keep) visible.push(nodes[i]);
+    }
+    const count = visible.length;
+    // Two wide covers between rows of three keep the final row complete.
+    const pairs = count===1 ? 0 : count%3===1 ? 2 : count%3===2 ? 1 : count>=12 ? 3 : 0;
+    const triples = (count-2*pairs)/3;
+    for(let i=0;i<pairs;i++){
+      const index = 2*i + (i ? 3*Math.round(triples*i/pairs) : 0);
+      visible[index].classList.add('lead');
+      visible[index+1].classList.add('lead');
+    }
+    if(count===1) visible[0].classList.add('lead');
+    for(const el of categories.children) el.setAttribute('aria-pressed',String(el.textContent===selected));
+    info.textContent = count ? count+' '+(count===1?'project':'projects') : 'No matches. Try a different subject or a shorter word.';
+    reset.hidden = !input.value && selected==='All';
+  }
+  for(const name of names) {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.textContent = name;
+    tab.setAttribute('aria-controls','shelf');
+    tab.addEventListener('click',()=> {selected=name;draw()});
+    categories.append(tab);
+  }
+  input.addEventListener('input',draw);
+  reset.addEventListener('click',()=> {selected='All'; input.value=''; draw();input.focus()});
+  document.getElementById('browse').hidden = false;
+  draw();
 }
-if (typeof module !== "undefined") module.exports = projects;
+if (typeof module !== 'undefined') module.exports = projects;

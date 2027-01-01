@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#23192c">
+  <meta name="description" content="Draw a line through a photograph, compare the sRGB pixels on a colour wheel, and keep a study, a CSV or a CSS palette. Your photograph stays on this device.">
+  <title>Cyanometer · A photographic colour study</title>
+  <link rel="icon" type="image/svg+xml" href="seal.svg">
+  <link rel="stylesheet" href="field.css">
+  <script defer src="optics.js"></script>
+  <script defer src="plate.js"></script>
+  <script defer src="landscape.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cyanometer</h1>
+      <nav aria-label="Photograph">
+        <button id="about">Guide</button>
+        <button id="example" hidden>Use illustration</button>
+        <button id="open" class="opening"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-4 3 2 4-5 5 6"/></svg>Open a photo</button>
+        <input hidden id="file" type="file" accept="image/jpeg,image/png,image/webp,.jpeg,.jpg,.png,.webp">
+      </nav>
+    </header>
+    <div id="notice" role="status">Preparing the illustrated example…</div>
+    <div id="workspace" class="workspace" hidden>
+      <section id="negative" aria-label="Source and pixel positions">
+        <div id="frame" class="frame">
+          <canvas id="photo" aria-hidden="true"></canvas>
+          <canvas id="markers" role="img" aria-label="Sample line on the source image"></canvas>
+        </div>
+        <div class="strip" id="strip" aria-hidden="true" title="Choose a colour from the line"></div>
+        <div class="points">
+          <div class="which" role="group" aria-label="Active point">
+            <button id="a" aria-pressed="true" aria-label="Move point A">A</button><button id="b" aria-pressed="false" aria-label="Move point B">B</button>
+          </div>
+          <div id="editor">
+            <label>x <input type="number" inputmode="numeric" min="0" step="1" id="x" aria-label="Point A horizontal pixel"></label>
+            <label>y <input type="number" inputmode="numeric" min="0" step="1" id="y" aria-label="Point A vertical pixel"></label>
+          </div>
+          <div class="manage">
+            <button id="swap" title="Exchange the positions of A and B">Reverse</button>
+            <button id="reset" title="Restore the original line on this image">Reset</button>
+          </div>
+        </div>
+        <p id="tutorial">Drag A or B, or pick an endpoint and tap the image. Use the arrow keys to move one pixel.</p>
+        <p id="origin"></p>
+      </section>
+      <section id="viewer" aria-label="Colour wheel and downloads">
+        <div class="fan">
+          <canvas id="wheel" tabindex="0" role="slider" aria-label="Selected colour" aria-valuemin="1" aria-valuemax="17" aria-valuenow="9"></canvas>
+        </div>
+        <div class="inspection">
+          <div class="choose">
+            <button id="back" class="arrow" aria-label="Previous colour" title="Previous colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="readout"><span id="pixel">Pixel</span><button id="copy">Copy hex</button></div>
+            <button id="next" class="arrow" aria-label="Next colour" title="Next colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="count">
+            <label for="count">Colours on the line</label>
+            <select id="count">
+              <option>5</option><option>9</option><option>13</option><option selected>17</option><option>21</option><option>25</option>
+            </select>
+          </div>
+          <div class="save">
+            <button id="png" title="Download the illustrated study as a PNG">Save study</button>
+            <button id="csv" title="Download exact RGB values and coordinates as a CSV">CSV</button>
+            <button id="css" title="Download colours as CSS custom properties">CSS</button>
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p>Your photos stay on this device.</p>
+      <p>Image colours in sRGB. Camera settings change the result.</p>
+    </footer>
+    <noscript>Turn on JavaScript to sample a photograph.</noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="guide-head"><h2 id="guideTitle">Reading the sky</h2><button id="close" aria-label="Close guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+    <p>Start with the illustration. Follow the colours from the blue at A to the sunlit air at B. Now drag B down to the reflection. The spacing stays even along the line, but the palette changes.</p>
+    <h3>Choose the two ends</h3>
+    <p>Drag a handle for a magnified view. To move one end to a distant point, select A or B and tap the image. You can also type coordinates or focus the A or B button and use the arrow keys. Hold Shift to step ten pixels.</p>
+    <h3>Read the wheel</h3>
+    <p>The numbers follow the line from A to B. Tap a swatch on the wheel or strip. The centre shows the hex code and the red, green and blue values from 0 to 255. Use the arrows to step through samples or focus the wheel and press Home or End.</p>
+    <p>Coordinates start at (0, 0) in the top left. Each sample uses the nearest pixel to its position on the line. A short line can visit the same pixel twice.</p>
+    <h3>Keep a record</h3>
+    <p><b>Save study</b> puts the photograph, fan and palette into a PNG. If the wheel would cover the line, it moves beside the picture. The CSV lists each pixel and its sRGB values. The CSS file defines a colour variable for each sample.</p>
+    <h3>About the colours</h3>
+    <p>Choose a JPEG, PNG or WebP of up to 32 million pixels, with neither edge over 16,384 pixels. The browser decodes the image to sRGB at its original displayed orientation. Transparent areas are composited onto white. The view and annotations are drawn separately, so shrinking the picture on screen leaves the samples unchanged.</p>
+    <p>This instrument describes image pixels. Exposure, white balance and editing all affect the result. It cannot measure atmospheric properties. The included landscape, <i>Morning water</i>, is an original procedural illustration.</p>
+    <p class="credit">Designed by Reda Ould Oulhadj with Codex. Set in GFS Didot and Cabin.</p>
+  </dialog>
+</body>
+</html>
